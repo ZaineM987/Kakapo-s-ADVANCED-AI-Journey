@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Kākāpō's Advanced AI Journey — Ages 10–12</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js for procedural botanical chimes & ambient music (no external audio URLs) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Macron-verified Google Fonts: Lora (native 700 bold) + Inter (UI & body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           PHASE 6 SMARTPHONE QA & MACRON-SAFE BOTANICAL SHELL STYLES
+           ===================================================================== */
+        html, body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #ecf7f2;
+            color: #133128;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Macron-Safe Serif Headings (Lesson 3: Native 700, zero faux-bold synthesis) */
+        .font-serif-heading {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700 !important;
+            font-synthesis: none;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        /* Pounamu / Aotearoa Fern-Mist Botanical Grid with subtle AI lattice */
+        .botanical-grid {
+            background-color: #ecf7f2;
+            background-size: 48px 48px;
+            background-image:
+                radial-gradient(circle at 20% 18%, rgba(167, 243, 208, 0.42), transparent 45%),
+                radial-gradient(circle at 82% 14%, rgba(254, 240, 138, 0.35), transparent 40%),
+                linear-gradient(to right, rgba(16, 128, 96, 0.065) 1.5px, transparent 1.5px),
+                linear-gradient(to bottom, rgba(16, 128, 96, 0.065) 1.5px, transparent 1.5px);
+            z-index: 0;
+        }
+
+        /* Warm dappled Aotearoa sunlight orb */
+        .botanical-sun {
+            position: absolute;
+            top: 6%;
+            right: 10%;
+            width: 112px;
+            height: 112px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, #fef08a 0%, #a7f3d0 65%, transparent 100%);
+            box-shadow: 0 0 65px rgba(52, 211, 153, 0.35);
+            animation: sun-breathe 5s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes sun-breathe {
+            0% { transform: scale(1); opacity: 0.78; }
+            100% { transform: scale(1.1); opacity: 0.95; }
+        }
+
+        /* Subtle drifting botanical + data clouds */
+        .mist-cloud {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            color: rgba(15, 118, 110, 0.14);
+            font-weight: 700;
+            white-space: nowrap;
+            animation: drift-mist linear infinite;
+        }
+        @keyframes drift-mist {
+            from { transform: translateX(-25vw); }
+            to { transform: translateX(118vw); }
+        }
+
+        /* Swaying botanical canopy elements */
+        .fern-sway {
+            display: inline-block;
+            transform-origin: bottom center;
+            animation: sway-gentle 5.5s ease-in-out infinite alternate;
+        }
+        @keyframes sway-gentle {
+            0% { transform: rotate(-3deg); }
+            100% { transform: rotate(3.5deg); }
+        }
+
+        /* Wildlife character motion */
+        .animate-float {
+            animation: float-soft 3.4s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        @keyframes float-soft {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.03); }
+        }
+
+        .animate-celebrate {
+            animation: celebrate-hop 0.55s ease-in-out infinite;
+        }
+        @keyframes celebrate-hop {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-16px) scale(1.06); }
+        }
+
+        .error-shake {
+            animation: shake-gentle 0.42s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake-gentle {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-7px, 0, 0); }
+            40%, 60% { transform: translate3d(7px, 0, 0); }
+        }
+
+        /* Tactile Game Buttons with Phase 6 pan-y protection */
+        .game-btn {
+            touch-action: pan-y;
+            box-shadow: 0 5px 0 rgba(15, 76, 58, 0.18);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(15, 76, 58, 0.18);
+        }
+        .level-locked {
+            filter: grayscale(85%) opacity(0.62);
+            pointer-events: none;
+        }
+
+        /* Screen Slide Transitions */
+        .screen-container {
+            transition: transform 0.52s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease-in-out;
+        }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        /* Eco-Tech Confetti Particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 120;
+            font-weight: 700;
+            animation: pop-confetti 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes pop-confetti {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot)); opacity: 0; }
+        }
+
+        /* Star Progress Indicators */
+        .star-filled {
+            filter: grayscale(0%) opacity(1) drop-shadow(0 0 4px rgba(16, 185, 129, 0.55));
+            transform: scale(1.1);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .star-empty {
+            filter: grayscale(100%) opacity(0.32);
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+        }
+
+        /* Phase 6 Mobile Scroll Area — guaranteed smooth vertical scrolling */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y !important;
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: 100%;
+        }
+        .scroll-area * {
+            touch-action: pan-y;
+        }
+        .scroll-area::-webkit-scrollbar { width: 8px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(16, 128, 96, 0.08); border-radius: 999px; }
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: rgba(16, 128, 96, 0.38);
+            border-radius: 999px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        /* Active Read-Aloud Halo */
+        .tts-active {
+            box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.32), 0 12px 24px rgba(15, 76, 58, 0.12) !important;
+            border-color: #10b981 !important;
+        }
+
+        /* Speech Bubble Pointer */
+        .speech-bubble {
+            position: relative;
+        }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 16px 16px 0;
+            border-style: solid;
+            border-color: #ffffff transparent transparent transparent;
+            z-index: 2;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -21px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 19px 19px 0;
+            border-style: solid;
+            border-color: #a7f3d0 transparent transparent transparent;
+            z-index: 1;
+        }
+
+        /* Smooth fade-in for Field Clue & Schema Takeaway panels */
+        .feedback-enter {
+            animation: feedback-slide 0.28s ease-out forwards;
+        }
+        @keyframes feedback-slide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         AOTEAROA BOTANICAL FERN-MIST BACKGROUND WITH SUBTLE AI MOTIFS
+         ===================================================================== -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden botanical-grid" aria-hidden="true">
+        <div class="botanical-sun"></div>
+
+        <!-- Gentle drifting botanical & digital mist tokens -->
+        <div class="mist-cloud text-2xl sm:text-4xl" style="top: 12%; animation-duration: 48s;">🌿 {01} ☁️</div>
+        <div class="mist-cloud text-xl sm:text-3xl" style="top: 32%; animation-duration: 62s; animation-delay: -22s;">🍃 [pattern] ☁️</div>
+        <div class="mist-cloud text-2xl sm:text-4xl" style="top: 6%; animation-duration: 42s; animation-delay: -11s;">✨ &lt;data&gt; ☁️</div>
+
+        <!-- Soft Aotearoa hillside & botanical foreground silhouette -->
+        <svg class="absolute bottom-0 left-0 w-full h-36 sm:h-48 opacity-45" viewBox="0 0 1440 220" preserveAspectRatio="none">
+            <path d="M0,165 C220,100 440,195 720,145 C1010,92 1230,175 1440,125 L1440,220 L0,220 Z" fill="#a7f3d0"></path>
+            <path d="M0,190 C280,140 540,210 860,165 C1120,130 1300,190 1440,160 L1440,220 L0,220 Z" fill="#6ee7b7" opacity="0.55"></path>
+        </svg>
+
+        <!-- Swaying corner ferns -->
+        <div class="absolute bottom-2 left-3 sm:left-8 text-5xl sm:text-7xl fern-sway opacity-65">🌿</div>
+        <div class="absolute bottom-2 right-3 sm:right-10 text-6xl sm:text-8xl fern-sway opacity-65" style="animation-delay: -2.4s;">🌿</div>
+    </div>
+
+    <!-- =====================================================================
+         REFINED NATIVE AOTEAROA WILDLIFE SVG TEMPLATES (KĀKĀPŌ FLAGSHIP LEAD)
+         ===================================================================== -->
+    <!-- Flagship Refined Kākāpō SVG (Moss-green plumage, owl-like facial disc, tactile bristles, pounamu warmth) -->
+    <template id="svg-kakapo">
+        <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" role="img" aria-label="Kākāpō">
+            <ellipse cx="60" cy="108" rx="30" ry="6" fill="#0f4c3a" opacity="0.16"/>
+            <!-- Feet -->
+            <path d="M46,95 L42,106 M46,95 L48,107 M74,95 L72,107 M74,95 L78,106" stroke="#7c6348" stroke-width="4" stroke-linecap="round"/>
+            <!-- Tail feathers -->
+            <path d="M26,76 Q10,88 18,98 Q32,96 40,86 Z" fill="#3f6212"/>
+            <!-- Plump moss-green body -->
+            <ellipse cx="60" cy="68" rx="35" ry="34" fill="#5c8a32"/>
+            <!-- Subtle mottled wing & belly plumage -->
+            <path d="M29,64 C28,46 42,40 52,48 C48,66 44,82 32,84 Z" fill="#466e24"/>
+            <path d="M91,64 C92,46 78,40 68,48 C72,66 76,82 88,84 Z" fill="#466e24"/>
+            <ellipse cx="60" cy="76" rx="22" ry="20" fill="#84b04c"/>
+            <!-- Feather flecks -->
+            <path d="M48,70 Q52,74 56,70 M64,70 Q68,74 72,70 M54,82 Q60,86 66,82" stroke="#466e24" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <!-- Head & distinctive owl-like facial disc -->
+            <circle cx="60" cy="40" r="24" fill="#6f9c3d"/>
+            <ellipse cx="50" cy="42" rx="12" ry="11" fill="#c7dc8b"/>
+            <ellipse cx="70" cy="42" rx="12" ry="11" fill="#c7dc8b"/>
+            <!-- Warm dark eyes with sparkle -->
+            <circle cx="49" cy="40" r="4.2" fill="#1c1917"/>
+            <circle cx="71" cy="40" r="4.2" fill="#1c1917"/>
+            <circle cx="50.5" cy="38.5" r="1.4" fill="#ffffff"/>
+            <circle cx="72.5" cy="38.5" r="1.4" fill="#ffffff"/>
+            <!-- Iconic pale ivory-grey bill & whisker bristles -->
+            <path d="M53,45 Q60,41 67,45 L60,57 Z" fill="#dfd5be" stroke="#9e9278" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M48,48 L41,51 M49,51 L43,55 M72,48 L79,51 M71,51 L77,55" stroke="#5c4f3a" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Subtle green crown tuft -->
+            <path d="M55,17 Q60,11 65,17" stroke="#466e24" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <template id="svg-kekeno">
+        <svg viewBox="0 0 110 110" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" role="img" aria-label="Kekeno">
+            <ellipse cx="55" cy="96" rx="34" ry="6" fill="#0f4c3a" opacity="0.16"/>
+            <path d="M14,88 C34,98 76,98 86,72 C95,42 80,22 64,26 C54,29 48,46 38,56 C24,70 14,72 14,88 Z" fill="#524a46"/>
+            <path d="M44,72 C55,88 76,82 66,66 Z" fill="#37322f"/>
+            <circle cx="70" cy="36" r="3.6" fill="#111"/>
+            <circle cx="71.2" cy="34.8" r="1.2" fill="#fff"/>
+            <circle cx="85" cy="34" r="4" fill="#1f1d1c"/>
+            <path d="M87,37 L100,41 M87,40 L98,46" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <template id="svg-kiwi">
+        <svg viewBox="0 0 110 110" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" role="img" aria-label="Kiwi">
+            <ellipse cx="56" cy="96" rx="28" ry="6" fill="#0f4c3a" opacity="0.16"/>
+            <path d="M44,78 L44,93 M39,93 L50,93 M66,78 L66,93 M61,93 L72,93" stroke="#c86b32" stroke-width="4.2" stroke-linecap="round"/>
+            <ellipse cx="58" cy="58" rx="33" ry="25" fill="#6b4b3a"/>
+            <circle cx="32" cy="48" r="15" fill="#6b4b3a"/>
+            <path d="M19,52 Q10,68 6,85" stroke="#e5c39c" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+            <circle cx="27" cy="45" r="2.8" fill="#111"/>
+            <circle cx="28" cy="44" r="1" fill="#fff"/>
+        </svg>
+    </template>
+
+    <template id="svg-huntaway">
+        <svg viewBox="0 0 110 110" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" role="img" aria-label="Huntaway">
+            <ellipse cx="58" cy="96" rx="30" ry="6" fill="#0f4c3a" opacity="0.16"/>
+            <path d="M32,92 L32,52 C32,32 52,32 62,37 C77,42 87,52 87,72 L87,92 Z" fill="#1e2022"/>
+            <path d="M62,67 C77,67 87,77 87,92 L62,92 Z" fill="#c9732e"/>
+            <circle cx="58" cy="42" r="4" fill="#c9732e"/>
+            <path d="M77,57 C87,57 87,67 87,72 C77,72 72,67 77,57 Z" fill="#c9732e"/>
+            <path d="M38,37 C27,47 27,62 38,57 Z" fill="#1e2022"/>
+            <circle cx="88" cy="57" r="3.2" fill="#000"/>
+            <circle cx="68" cy="47" r="3" fill="#fff"/>
+            <circle cx="69" cy="47" r="1.7" fill="#000"/>
+        </svg>
+    </template>
+
+    <template id="svg-kea">
+        <svg viewBox="0 0 110 110" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" role="img" aria-label="Kea">
+            <ellipse cx="52" cy="96" rx="26" ry="6" fill="#0f4c3a" opacity="0.16"/>
+            <path d="M44,82 L44,93 M60,82 L60,93" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+            <path d="M24,62 L8,87 L29,77 Z" fill="#4d5e3c"/>
+            <ellipse cx="49" cy="58" rx="25" ry="29" fill="#5e6f46"/>
+            <path d="M44,57 C59,57 64,72 49,77 Z" fill="#e05e1a"/>
+            <circle cx="64" cy="37" r="18" fill="#5e6f46"/>
+            <path d="M79,32 C94,32 94,52 84,57 C89,47 84,42 79,42 Z" fill="#4b5563"/>
+            <circle cx="69" cy="34" r="2.8" fill="#111"/>
+            <circle cx="70" cy="33" r="1" fill="#fff"/>
+        </svg>
+    </template>
+
+    <template id="svg-whio">
+        <svg viewBox="0 0 110 110" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" role="img" aria-label="Whio">
+            <ellipse cx="55" cy="94" rx="32" ry="6" fill="#0f4c3a" opacity="0.16"/>
+            <ellipse cx="52" cy="64" rx="34" ry="24" fill="#5a7086"/>
+            <circle cx="78" cy="43" r="15" fill="#5a7086"/>
+            <path d="M72,58 Q82,82 42,87 Z" fill="#8b4d24"/>
+            <path d="M88,38 Q102,43 91,48 Z" fill="#f1dfcf"/>
+            <circle cx="81" cy="39" r="3" fill="#facc15"/>
+            <circle cx="81" cy="39" r="1.5" fill="#111"/>
+        </svg>
+    </template>
+
+    <template id="svg-tui">
+        <svg viewBox="0 0 110 110" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" role="img" aria-label="Tūī">
+            <ellipse cx="54" cy="95" rx="28" ry="6" fill="#0f4c3a" opacity="0.16"/>
+            <path d="M32,84 Q54,94 69,73 Q79,42 64,31 Q44,31 32,52 Z" fill="#163242"/>
+            <path d="M38,62 Q52,70 64,56" stroke="#0d9488" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <circle cx="59" cy="62" r="6.5" fill="#ffffff" filter="drop-shadow(0 2px 2px rgba(0,0,0,0.22))"/>
+            <circle cx="69" cy="37" r="2.5" fill="#111"/>
+            <circle cx="70" cy="36" r="0.9" fill="#fff"/>
+            <path d="M72,34 Q90,37 72,42 Z" fill="#111"/>
+        </svg>
+    </template>
+
+    <template id="svg-ruru">
+        <svg viewBox="0 0 110 110" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" role="img" aria-label="Ruru">
+            <ellipse cx="55" cy="96" rx="28" ry="6" fill="#0f4c3a" opacity="0.16"/>
+            <ellipse cx="55" cy="68" rx="30" ry="25" fill="#634636"/>
+            <circle cx="55" cy="38" r="22" fill="#4e3528"/>
+            <circle cx="45" cy="38" r="8.2" fill="#facc15"/>
+            <circle cx="65" cy="38" r="8.2" fill="#facc15"/>
+            <circle cx="45" cy="38" r="3.4" fill="#111"/>
+            <circle cx="65" cy="38" r="3.4" fill="#111"/>
+            <circle cx="46.2" cy="36.8" r="1.2" fill="#fff"/>
+            <circle cx="66.2" cy="36.8" r="1.2" fill="#fff"/>
+            <path d="M50,48 L60,48 L55,57 Z" fill="#292524"/>
+        </svg>
+    </template>
+
+    <template id="svg-takahe">
+        <svg viewBox="0 0 110 110" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" role="img" aria-label="Takahē">
+            <ellipse cx="54" cy="97" rx="30" ry="6" fill="#0f4c3a" opacity="0.16"/>
+            <path d="M39,82 L39,96 M59,82 L59,96" stroke="#c83737" stroke-width="4.5" stroke-linecap="round"/>
+            <ellipse cx="49" cy="62" rx="34" ry="29" fill="#1d4d7a"/>
+            <ellipse cx="44" cy="60" rx="20" ry="15" fill="#2e7d63" opacity="0.78"/>
+            <ellipse cx="74" cy="42" rx="15" ry="18" fill="#1d4d7a"/>
+            <path d="M84,32 Q100,47 84,57 Z" fill="#dc2626"/>
+            <circle cx="79" cy="37" r="2.7" fill="#111"/>
+            <circle cx="80" cy="36" r="1" fill="#fff"/>
+        </svg>
+    </template>
+
+    <template id="svg-piwakawaka">
+        <svg viewBox="0 0 110 110" class="w-28 h-28 sm:w-40 sm:h-40 drop-shadow-xl" role="img" aria-label="Pīwakawaka">
+            <ellipse cx="55" cy="95" rx="26" ry="6" fill="#0f4c3a" opacity="0.16"/>
+            <path d="M47,58 C20,42 10,64 16,84 C32,74 48,79 58,68 Z" fill="#9c7e62"/>
+            <path d="M16,84 C27,89 47,89 58,78" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+            <path d="M44,58 C44,42 54,32 70,32 C80,32 85,42 80,58 C75,73 54,78 44,58 Z" fill="#8b5a2b"/>
+            <path d="M64,37 C74,37 80,47 74,57 Z" fill="#4a3020"/>
+            <ellipse cx="59" cy="53" rx="14" ry="10" fill="#efe4d2"/>
+            <path d="M80,47 L91,44 L83,52 Z" fill="#333"/>
+            <circle cx="70" cy="42" r="3" fill="#111"/>
+            <circle cx="71" cy="41" r="1.1" fill="#fff"/>
+            <path d="M54,73 L49,88 M60,73 L60,88" stroke="#333" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- =====================================================================
+         TOP-RIGHT CONTROLS (MOBILE-SAFE 3 BUTTONS — ZERO 320px COLLISION)
+         ===================================================================== -->
+    <div class="absolute top-2.5 sm:top-4 right-2.5 sm:right-4 z-[60] flex items-center gap-1.5 sm:gap-3 pointer-events-auto">
+        <button id="btn-educator" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white rounded-full w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center text-lg sm:text-xl border-2 sm:border-4 border-white shadow-md" title="Educator Notes & Voice Settings" aria-label="Educator Notes and Voice Settings">💡</button>
+        <button id="btn-music" class="game-btn bg-teal-600 hover:bg-teal-500 text-white rounded-full w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center text-lg sm:text-xl border-2 sm:border-4 border-white shadow-md" title="Toggle Ambient Music" aria-label="Toggle Ambient Music">🎵</button>
+        <button id="btn-speech" class="game-btn bg-amber-500 hover:bg-amber-400 text-white rounded-full w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center text-lg sm:text-xl border-2 sm:border-4 border-white shadow-md" title="Read Prompt Aloud" aria-label="Read Prompt Aloud">🔊</button>
+    </div>
+
+    <!-- =====================================================================
+         MAIN HUB SCREEN (CORE 50 CONCEPTS / 10 LEVELS + QA UNLOCK)
+         ===================================================================== -->
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-16 sm:pt-20 pb-4 z-20 pointer-events-none">
+        <div class="bg-white/95 px-5 py-4 sm:px-8 sm:py-6 rounded-3xl shadow-xl border-4 border-emerald-200 mb-4 sm:mb-5 text-center max-w-3xl mx-3 sm:mx-4 z-10 shrink-0 relative overflow-hidden pointer-events-auto">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-400"></div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
+                <!-- Flagship Kākāpō Crest -->
+                <div id="hub-kakapo-crest" class="shrink-0 animate-float"></div>
+                <div class="text-center sm:text-left">
+                    <div class="inline-flex flex-wrap items-center justify-center sm:justify-start gap-1.5 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-200">Ages 10–12 • NZC Levels 3–4</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-900 border border-teal-200">Core 50 Concepts</span>
+                    </div>
+                    <!-- Macron-safe Lora 700 heading with vertical padding -->
+                    <h1 class="font-serif-heading text-2xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-700 pt-1.5 pb-0.5">
+                        Kākāpō's Advanced AI Journey
+                    </h1>
+                    <p id="hub-instruction" class="text-slate-600 text-sm sm:text-base font-medium mt-1">
+                        Kia ora, Junior Kaitiaki! Investigate how Artificial Intelligence thinks, learns, and serves Aotearoa ethically.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Compact Hub Utility Strip: Progress + Speed Preset + QA Unlock All -->
+            <div class="mt-4 pt-3 border-t border-emerald-100 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs sm:text-sm">
+                <div class="inline-flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 font-semibold text-emerald-900">
+                    <span>🌿 Progress:</span>
+                    <span id="hub-progress-text">0 / 50 Inquiries</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <button id="btn-hub-speed" class="game-btn bg-teal-50 hover:bg-teal-100 text-teal-900 font-semibold px-3 py-1.5 rounded-full border-2 border-teal-200 text-xs sm:text-sm" title="Cycle Read-Aloud Speed">
+                        🎙️ Voice: Normal (0.96×)
+                    </button>
+                    <button id="btn-qa-unlock" class="game-btn bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold px-3 py-1.5 rounded-full border-2 border-amber-300 text-xs sm:text-sm" title="Unlock all 10 levels for educator preview or QA">
+                        🔓 QA Unlock All
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10-Level Scrollable Botanical Map Grid -->
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 relative z-10 w-full max-w-4xl px-3 sm:px-4 overflow-y-auto scroll-area flex-1 min-h-0 pb-28 sm:pb-12 pointer-events-auto"></div>
+    </div>
+
+    <!-- =====================================================================
+         LEVEL PLAY SCREEN (EXPERIENTIAL SHELL + CLT FEEDBACK LOOP)
+         ===================================================================== -->
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-20 sm:pt-24 pointer-events-none">
+
+        <!-- QA Phase 6 Standard: Top-left capped at max-w-[46%] sm:max-w-[50%], clean stacking on 320px -->
+        <div class="absolute top-2.5 sm:top-4 left-2.5 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-3 pointer-events-auto max-w-[46%] sm:max-w-[50%]">
+            <button id="btn-back" class="game-btn bg-rose-600 hover:bg-rose-500 text-white rounded-full px-3.5 py-1.5 sm:px-5 sm:py-2.5 font-bold text-xs sm:text-base border-2 sm:border-4 border-white whitespace-nowrap shadow-md">
+                ⬅️ Map
+            </button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-2 sm:px-3.5 py-1 sm:py-1.5 flex items-center gap-0.5 sm:gap-1 shadow-md border-2 border-emerald-200 min-h-[28px] sm:min-h-[40px] max-w-full overflow-hidden"></div>
+        </div>
+
+        <!-- Main Scrollable Inquiry Area -->
+        <div id="level-playarea" class="relative flex-1 min-h-0 flex flex-col items-center justify-start px-3 sm:px-6 pt-3 sm:pt-5 overflow-y-auto scroll-area z-10 w-full pointer-events-auto">
+            <div class="flex flex-col items-center justify-center w-full relative shrink-0 max-w-3xl mx-auto">
+
+                <!-- Level Stage Pill & Inquiry Number -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+                    <span id="level-stage-badge" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 shadow-sm"></span>
+                    <span id="level-inquiry-counter" class="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-white/90 text-teal-900 border border-teal-200 shadow-sm"></span>
+                    <button id="btn-level-speed" class="game-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-white/95 hover:bg-emerald-50 text-emerald-900 border border-emerald-300 shadow-sm" title="Cycle Read-Aloud Speed">0.96×</button>
+                </div>
+
+                <!-- Speech Bubble Prompt (click to hear aloud) -->
+                <div id="instruction-box" role="button" tabindex="0" aria-label="Read scenario prompt aloud" class="speech-bubble bg-white p-4 sm:p-6 rounded-3xl shadow-lg border-4 border-emerald-200 text-center w-full mb-6 sm:mb-7 transition-all duration-300 z-20 cursor-pointer hover:border-emerald-300">
+                    <p id="level-instruction" class="text-base sm:text-xl font-semibold text-slate-800 leading-relaxed"></p>
+                    <p class="text-xs text-emerald-700 font-medium mt-2 opacity-80">Tap bubble or 🔊 to hear this scenario read aloud</p>
+                </div>
+
+                <!-- Floating Wildlife Companion + Scenario Visual Emblem -->
+                <div class="flex items-center justify-center gap-4 sm:gap-8 mb-5 sm:mb-6 z-10">
+                    <div id="level-character" class="transform scale-95 sm:scale-105 origin-bottom"></div>
+                    <div id="level-visual" class="bg-white/95 px-5 py-4 sm:px-7 sm:py-5 rounded-3xl shadow-md border-4 border-teal-100 flex flex-col items-center justify-center min-w-[96px] min-h-[96px] sm:min-w-[120px] sm:min-h-[120px]"></div>
+                </div>
+
+                <!-- Diagnostic Field Clue / Schema Takeaway Panel (Germane Load) -->
+                <div id="feedback-banner" class="hidden w-full max-w-2xl mb-5 rounded-2xl p-4 sm:p-5 border-2 shadow-md text-left feedback-enter">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="text-2xl sm:text-3xl shrink-0 mt-0.5"></div>
+                        <div class="flex-1 min-w-0">
+                            <div id="feedback-label" class="text-xs sm:text-sm font-bold uppercase tracking-wider mb-1"></div>
+                            <p id="feedback-text" class="text-sm sm:text-base font-medium leading-relaxed"></p>
+                        </div>
+                    </div>
+                    <div id="feedback-continue-wrap" class="hidden mt-4 flex justify-end">
+                        <button id="btn-continue-question" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base px-5 py-2.5 rounded-full border-2 border-white shadow-md">
+                            Next Inquiry ➡️
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tactile Pastel Option Cards with Individual Listen Buttons -->
+            <div id="level-options" class="flex flex-col w-full max-w-2xl gap-3.5 sm:gap-4 shrink-0 px-1"></div>
+
+            <!-- Phase 6 Smartphone QA Standard: Explicit 45svh bottom scroll cushion -->
+            <div class="w-full h-[45svh] shrink-0 pointer-events-none" aria-hidden="true"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LEVEL COMPLETE MODAL
+         ===================================================================== -->
+    <div id="modal-success" class="fixed inset-0 bg-emerald-950/60 flex items-center justify-center z-[70] hidden backdrop-blur-sm p-4 pointer-events-auto">
+        <div id="success-box" class="bg-white p-7 sm:p-9 rounded-3xl shadow-2xl border-4 border-emerald-400 text-center max-w-md w-full transform transition-transform duration-200 scale-95">
+            <div class="text-6xl mb-3 animate-bounce">🌿✨</div>
+            <h2 id="success-title" class="font-serif-heading text-2xl sm:text-3xl text-emerald-800 pt-1.5 pb-0.5 mb-2">Ka pai! Level Complete!</h2>
+            <p id="success-msg" class="text-sm sm:text-base font-medium text-slate-700 leading-relaxed mb-6"></p>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="btn-next-level" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base sm:text-lg py-3 px-6 rounded-full border-2 border-white flex-1 shadow-md">Next Level ➡️</button>
+                <button id="btn-back-map-modal" class="game-btn bg-teal-50 hover:bg-teal-100 text-teal-900 font-bold text-base py-3 px-5 rounded-full border-2 border-teal-200 shadow-sm">Journey Map</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         FINALE MODAL (FLAGSHIP KĀKĀPŌ CELEBRATION)
+         ===================================================================== -->
+    <div id="modal-finale" class="fixed inset-0 bg-emerald-950/75 flex items-center justify-center z-[75] hidden backdrop-blur-md p-4 pointer-events-auto">
+        <div id="finale-box" class="bg-white p-7 sm:p-9 rounded-3xl shadow-2xl border-4 border-amber-400 text-center max-w-md w-full transform transition-transform duration-200 scale-95 relative overflow-hidden">
+            <div class="absolute inset-0 botanical-grid opacity-30 pointer-events-none"></div>
+            <div id="finale-kakapo-wrap" class="relative z-10 flex justify-center mb-2 animate-celebrate"></div>
+            <h2 class="font-serif-heading text-2xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 via-teal-600 to-amber-600 pt-1.5 pb-0.5 mb-3 relative z-10">
+                Tino pai rawa atu!
+            </h2>
+            <p class="text-sm sm:text-base font-medium text-slate-700 leading-relaxed mb-6 relative z-10">
+                You completed all 50 inquiries in <strong>Kākāpō's Advanced AI Journey</strong>! You are ready to lead as a thoughtful Junior Kaitiaki of Artificial Intelligence in Aotearoa.
+            </p>
+            <div class="flex flex-col gap-2.5 relative z-10">
+                <button id="btn-restart" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-lg py-3.5 px-7 rounded-full border-4 border-white w-full shadow-lg">
+                    Explore Map Again 🌿
+                </button>
+                <button id="btn-reset-progress" class="game-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm py-2.5 px-5 rounded-full border-2 border-slate-300 w-full">
+                    Reset Progress for New Learner 🔄
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         EDUCATOR NOTES & AUDIO SETTINGS MODAL (SWELLER CLT CITATIONS)
+         ===================================================================== -->
+    <div id="modal-educator" class="fixed inset-0 bg-emerald-950/65 flex items-center justify-center z-[80] hidden backdrop-blur-sm p-3 sm:p-5 pointer-events-auto">
+        <div id="educator-box" class="bg-white p-5 sm:p-7 rounded-3xl shadow-2xl border-4 border-emerald-500 max-w-2xl w-full transform transition-transform duration-200 scale-95 max-h-[88vh] overflow-y-auto scroll-area">
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 mb-1">NZ Curriculum Levels 3–4 • Years 6–8</span>
+                    <h2 class="font-serif-heading text-2xl sm:text-3xl text-emerald-900 pt-1.5 pb-0.5">Educator Notes &amp; Voice Studio</h2>
+                </div>
+                <button id="btn-close-educator-x" class="game-btn bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full w-9 h-9 flex items-center justify-center font-bold border border-slate-300 shrink-0" aria-label="Close Educator Notes">✕</button>
+            </div>
+
+            <!-- Single-Voice Audio Controls -->
+            <div class="bg-emerald-50/90 border-2 border-emerald-200 rounded-2xl p-4 mb-5">
+                <h3 class="font-bold text-emerald-950 text-sm sm:text-base mb-2 flex items-center gap-2">🎙️ Single-Voice English Audio &amp; Pacing</h3>
+                <p class="text-xs sm:text-sm text-slate-700 mb-3 leading-relaxed">
+                    To protect cultural respect and audio continuity, authentic Te Reo Māori kupu with verified macrons remain visible on screen while read-aloud uses one continuous warm female English voice (prioritising <strong>en-NZ → en-AU → en-GB → en-US</strong>) that translates kupu naturally and keeps <strong>Kākāpō</strong> accent-tuned.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                    <div>
+                        <label for="voice-selector" class="block text-xs font-bold text-emerald-900 mb-1">Preferred Read-Aloud Voice</label>
+                        <select id="voice-selector" class="w-full rounded-xl border-2 border-emerald-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:border-emerald-500">
+                            <option value="">Loading system voices...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold text-emerald-900 mb-1">Age 10–12 Reading Cadence</span>
+                        <div class="flex gap-1.5" id="speed-preset-group">
+                            <button type="button" data-speed="0.84" class="speed-opt flex-1 py-2 px-2 rounded-xl border-2 text-xs font-bold transition">Steady<br>0.84×</button>
+                            <button type="button" data-speed="0.96" class="speed-opt flex-1 py-2 px-2 rounded-xl border-2 text-xs font-bold transition">Normal<br>0.96×</button>
+                            <button type="button" data-speed="1.08" class="speed-opt flex-1 py-2 px-2 rounded-xl border-2 text-xs font-bold transition">Brisk<br>1.08×</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-test-voice" class="game-btn bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-full border-2 border-white shadow-sm">
+                    🔊 Test Read-Aloud Sample
+                </button>
+            </div>
+
+            <!-- Cognitive Load Theory Pedagogical Framework -->
+            <div class="text-slate-700 space-y-3 mb-5 text-xs sm:text-sm leading-relaxed">
+                <h3 class="font-bold text-emerald-950 text-sm sm:text-base">🧠 Cognitive Load Theory (CLT) &amp; Experiential Design</h3>
+                <p>
+                    This journey upgrades all <strong>Core 50 Artificial Intelligence concepts</strong> into authentic Aotearoa field inquiries for ages 10–12, grounded in Emeritus Professor John Sweller's <strong>Cognitive Load Theory (CLT)</strong>:
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Managing Intrinsic Load (Element Interactivity):</strong> Inquiries stay concise (18–32 words) and progress systematically from single foundations (<em>Seed</em>) → paired cause-and-effect (<em>Sprout</em>) → multi-variable ethics &amp; models (<em>Stem</em>) → applied human leadership (<em>Bloom</em>).</li>
+                    <li><strong>Minimising Extraneous Load:</strong> Preserves a calm, distraction-free botanical interface with shuffled tactile option cards, individual listen controls, and Phase 6 smartphone scroll ergonomics.</li>
+                    <li><strong>Optimising Germane Load:</strong> Plausible misconceptions replace trivial distractors. Wrong answers speak a tailored <strong>Diagnostic Field Clue</strong> guiding working memory to the underlying mechanism, while right answers deliver an explanatory <strong>Schema Takeaway</strong>.</li>
+                </ul>
+
+                <!-- Mandatory Peer-Reviewed Sweller CLT References -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 mt-3 space-y-2 text-xs text-slate-700">
+                    <div class="font-bold text-slate-900 uppercase tracking-wide text-[11px]">Peer-Reviewed Academic References (Sweller CLT)</div>
+                    <p>
+                        1. <strong>Primary Modern Synthesis:</strong> Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). <em>Cognitive Architecture and Instructional Design: 20 Years Later.</em> Educational Psychology Review, 31(2), 261–292.
+                        <a href="https://doi.org/10.1007/s10648-019-09465-5" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline break-all">https://doi.org/10.1007/s10648-019-09465-5</a>
+                    </p>
+                    <p>
+                        2. <strong>Foundational Architecture:</strong> Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (1998). <em>Cognitive Architecture and Instructional Design.</em> Educational Psychology Review, 10(3), 251–296.
+                        <a href="https://doi.org/10.1023/A:1022193728205" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline break-all">https://doi.org/10.1023/A:1022193728205</a>
+                    </p>
+                    <p>
+                        3. <strong>Originating Study:</strong> Sweller, J. (1988). <em>Cognitive Load During Problem Solving: Effects on Learning.</em> Cognitive Science, 12(2), 257–285.
+                        <a href="https://doi.org/10.1207/s15516709cog1202_4" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline break-all">https://doi.org/10.1207/s15516709cog1202_4</a>
+                    </p>
+                </div>
+            </div>
+
+            <button id="btn-close-educator" class="game-btn bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-base py-3 px-6 rounded-full border-4 border-white w-full text-center shadow-md">
+                Return to Journey 🌿
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           GAME STATE & CONSTANTS
+           ===================================================================== */
+        const SPEED_PRESETS = [
+            { label: 'Steady', rate: 0.84 },
+            { label: 'Normal', rate: 0.96 },
+            { label: 'Brisk',  rate: 1.08 }
+        ];
+
+        const GameState = {
+            unlockedLevel: 1,
+            qaUnlockedAll: false,
+            completedQuestions: new Set(), // Tracks "levelId-qIdx" for progress display
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            questionSolved: false,
+            speedIndex: 1 // Default: Normal 0.96x
+        };
+
+        /* =====================================================================
+           SAFE PROCEDURAL SOUND MANAGER (TONE.JS WRAPPED IN TRY/CATCH)
+           ===================================================================== */
+        const SoundManager = {
+            isMusicPlaying: false,
+            initialized: false,
+            bgSynth: null,
+            bgPart: null,
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+
+            async ensureInit() {
+                if (this.initialized) {
+                    try {
+                        if (window.Tone && Tone.context && Tone.context.state !== 'running') {
+                            await Tone.start();
+                        }
+                    } catch (_) { /* Autoplay blocked silently until next gesture */ }
+                    return true;
+                }
+                try {
+                    if (typeof Tone === 'undefined') return false;
+                    await Tone.start();
+
+                    // Warm botanical marimba-style click
+                    this.uiSynth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.004, decay: 0.08, sustain: 0, release: 0.08 }
+                    }).toDestination();
+                    this.uiSynth.volume.value = -16;
+
+                    // Soft pounamu harmonic chord for success
+                    this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.015, decay: 0.28, sustain: 0.15, release: 0.85 }
+                    }).toDestination();
+                    this.fxSynth.volume.value = -13;
+
+                    // Gentle low wooden nudge for misconceptions (non-punitive)
+                    this.errorSynth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.18, sustain: 0, release: 0.18 }
+                    }).toDestination();
+                    this.errorSynth.volume.value = -14;
+
+                    // Relaxing Aotearoa forest pentatonic ambient loop
+                    this.bgSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.08, decay: 0.45, sustain: 0.2, release: 1.2 }
+                    }).toDestination();
+                    this.bgSynth.volume.value = -24;
+
+                    const forestNotes = [
+                        { time: '0:0:0', note: ['C4', 'G4'], dur: '2n' },
+                        { time: '0:2:0', note: 'E5', dur: '4n' },
+                        { time: '0:3:0', note: 'D5', dur: '4n' },
+                        { time: '1:0:0', note: ['A3', 'E4'], dur: '2n' },
+                        { time: '1:2:0', note: 'C5', dur: '4n' },
+                        { time: '1:3:0', note: 'G4', dur: '4n' },
+                        { time: '2:0:0', note: ['F3', 'C4'], dur: '2n' },
+                        { time: '2:2:0', note: 'A4', dur: '4n' },
+                        { time: '2:3:0', note: 'C5', dur: '4n' },
+                        { time: '3:0:0', note: ['G3', 'D4'], dur: '2n' },
+                        { time: '3:2:0', note: 'B4', dur: '4n' },
+                        { time: '3:3:0', note: 'G4', dur: '4n' }
+                    ];
+
+                    this.bgPart = new Tone.Part((time, val) => {
+                        try {
+                            this.bgSynth.triggerAttackRelease(val.note, val.dur, time);
+                        } catch (_) {}
+                    }, forestNotes);
+                    this.bgPart.loop = true;
+                    this.bgPart.loopEnd = '4m';
+                    this.bgPart.start(0);
+
+                    Tone.Transport.bpm.value = 84;
+                    this.initialized = true;
+                    return true;
+                } catch (err) {
+                    console.warn('Audio init skipped safely:', err);
+                    return false;
+                }
+            },
+
+            async playClick() {
+                try {
+                    const ready = await this.ensureInit();
+                    if (ready && Tone.context.state === 'running') {
+                        this.uiSynth.triggerAttackRelease('E5', '32n');
+                    }
+                } catch (_) {}
+            },
+
+            async playSuccess() {
+                try {
+                    const ready = await this.ensureInit();
+                    if (ready && Tone.context.state === 'running') {
+                        const now = Tone.now();
+                        this.fxSynth.triggerAttackRelease(['C4', 'E4', 'G4'], '8n', now);
+                        this.fxSynth.triggerAttackRelease(['G4', 'B4', 'D5', 'G5'], '4n', now + 0.14);
+                    }
+                } catch (_) {}
+            },
+
+            async playError() {
+                try {
+                    const ready = await this.ensureInit();
+                    if (ready && Tone.context.state === 'running') {
+                        const now = Tone.now();
+                        this.errorSynth.triggerAttackRelease('A3', '16n', now);
+                        this.errorSynth.triggerAttackRelease('F3', '8n', now + 0.1);
+                    }
+                } catch (_) {}
+            },
+
+            async toggleMusic() {
+                try {
+                    const ready = await this.ensureInit();
+                    if (!ready) return;
+                    const btn = document.getElementById('btn-music');
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        this.isMusicPlaying = false;
+                        btn.classList.remove('bg-emerald-500', 'hover:bg-emerald-400');
+                        btn.classList.add('bg-teal-600', 'hover:bg-teal-500');
+                        btn.textContent = '🎵';
+                    } else {
+                        Tone.Transport.start();
+                        this.isMusicPlaying = true;
+                        btn.classList.remove('bg-teal-600', 'hover:bg-teal-500');
+                        btn.classList.add('bg-emerald-500', 'hover:bg-emerald-400');
+                        btn.textContent = '🎶';
+                    }
+                } catch (err) {
+                    console.warn('Music toggle handled safely:', err);
+                }
+            }
+        };
+
+        /* =====================================================================
+           SINGLE-VOICE ENGLISH SPEECH ENGINE + RESPECTFUL TE REO MAPPING
+           (Lesson 4: NZ -> AU -> GB -> US female voice priority, Kākāpō tuned)
+           ===================================================================== */
+        const SpeechEngine = {
+            voices: [],
+            selectedVoice: null,
+            userChosenVoiceURI: null,
+
+            // Preferred warm female voice names across NZ/AU/GB/US operating systems
+            preferredFemaleNames: [
+                'molly', 'aria', 'natasha', 'sonia', 'libby', 'karen',
+                'catherine', 'hazel', 'samantha', 'victoria', 'serena',
+                'martha', 'tessa', 'fiona', 'moira', 'zira', 'susan', 'female'
+            ],
+
+            // Every Te Reo Māori word/phrase appearing anywhere in the app (longest-key-first sorted at runtime)
+            englishSpokenMap: {
+                'Tino pai rawa atu': 'Outstanding work',
+                'community Kaitiaki': 'community guardians',
+                'Mātauranga Māori': 'traditional Indigenous knowledge',
+                'Aotearoa taonga': 'New Zealand treasures',
+                'Te Reo Māori': 'the Indigenous language of New Zealand',
+                'Junior Kaitiaki': 'Junior Guardian',
+                'human Kaitiaki': 'human guardians',
+                'as Kaitiaki of': 'as guardians of',
+                'spots Takahē': 'spots rare alpine birds',
+                'Kōwhai tree': 'golden native tree',
+                'alpine Kea': 'alpine parrot',
+                'Kaitiakitanga': 'guardianship',
+                'Manaakitanga': 'warm hospitality and care',
+                'Pīwakawaka': 'fantail',
+                'Kaitiaki': 'guardian',
+                'Aotearoa': 'New Zealand',
+                'Pounamu': 'greenstone',
+                'Rakiura': 'Stewart Island',
+                'Pūrākau': 'traditional stories',
+                'Ngahere': 'native forest',
+                'Takahē': 'rare alpine bird',
+                'Kekeno': 'New Zealand fur seal',
+                'Whānau': 'family',
+                'Kia ora': 'Hello',
+                'Ka pai': 'Well done',
+                'Kōwhai': 'golden native blossom',
+                'Māori': 'Indigenous New Zealand',
+                'Whio': 'native blue duck',
+                'Ruru': 'native owl',
+                'Kura': 'school',
+                'Tūī': 'native songbird',
+                'Kea': 'mountain parrot',
+                'Wai': 'water',
+                'Kai': 'food',
+                'Iwi': 'local tribe',
+                'Taonga': 'treasure',
+                'Kupu': 'words'
+            },
+
+            sortedMapEntries: null,
+
+            init() {
+                this.sortedMapEntries = Object.entries(this.englishSpokenMap)
+                    .sort((a, b) => b[0].length - a[0].length);
+
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.onvoiceschanged = () => this.loadVoices();
+                    this.loadVoices();
+                }
+            },
+
+            scoreVoice(voice) {
+                const lang = (voice.lang || '').toLowerCase();
+                if (!lang.startsWith('en')) return -1;
+
+                let score = 0;
+                if (lang.startsWith('en-nz')) score += 400;
+                else if (lang.startsWith('en-au')) score += 300;
+                else if (lang.startsWith('en-gb')) score += 200;
+                else if (lang.startsWith('en-us')) score += 100;
+                else score += 50;
+
+                const lowerName = (voice.name || '').toLowerCase();
+                const isKnownMale = /\b(david|mark|george|daniel|james|richard|ryan|mitchell|william|guy|arthur|oliver|male)\b/.test(lowerName);
+                const femaleIdx = this.preferredFemaleNames.findIndex(n => lowerName.includes(n));
+
+                if (femaleIdx !== -1 && !isKnownMale) {
+                    score += 80 - Math.min(femaleIdx * 2, 30);
+                } else if (isKnownMale) {
+                    score -= 60;
+                }
+
+                if (lowerName.includes('natural') || lowerName.includes('online') || lowerName.includes('enhanced')) {
+                    score += 25;
+                }
+                return score;
+            },
+
+            loadVoices() {
+                try {
+                    const rawVoices = window.speechSynthesis.getVoices() || [];
+                    const englishVoices = rawVoices
+                        .filter(v => (v.lang || '').toLowerCase().startsWith('en'))
+                        .sort((a, b) => this.scoreVoice(b) - this.scoreVoice(a));
+
+                    this.voices = englishVoices;
+
+                    if (this.userChosenVoiceURI) {
+                        const match = englishVoices.find(v => v.voiceURI === this.userChosenVoiceURI);
+                        this.selectedVoice = match || englishVoices[0] || null;
+                    } else {
+                        this.selectedVoice = englishVoices[0] || null;
+                    }
+
+                    this.populateVoiceDropdown();
+                } catch (_) {}
+            },
+
+            populateVoiceDropdown() {
+                const select = document.getElementById('voice-selector');
+                if (!select) return;
+                select.innerHTML = '';
+
+                if (!this.voices.length) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'Default System English Voice';
+                    select.appendChild(opt);
+                    return;
+                }
+
+                this.voices.forEach(voice => {
+                    const opt = document.createElement('option');
+                    opt.value = voice.voiceURI;
+                    opt.textContent = `${voice.name} (${voice.lang})`;
+                    if (this.selectedVoice && voice.voiceURI === this.selectedVoice.voiceURI) {
+                        opt.selected = true;
+                    }
+                    select.appendChild(opt);
+                });
+            },
+
+            setVoiceByURI(uri) {
+                this.userChosenVoiceURI = uri;
+                const match = this.voices.find(v => v.voiceURI === uri);
+                if (match) this.selectedVoice = match;
+            },
+
+            isNonRhoticVoice(voice) {
+                const lang = ((voice && voice.lang) || '').toLowerCase();
+                return lang.startsWith('en-nz') || lang.startsWith('en-au') || lang.startsWith('en-gb');
+            },
+
+            escapeRegex(str) {
+                return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            },
+
+            sanitizeForSpeech(text) {
+                if (!text) return '';
+                let safe = String(text);
+
+                // Unicode-safe emoji & variation selector stripping
+                safe = safe.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, ' ');
+
+                // Flagship exception: Accent-aware pronunciation for Kākāpō
+                const kakapoSpoken = this.isNonRhoticVoice(this.selectedVoice) ? 'Kaarkaarpaw' : 'Kaahkaahpoh';
+                safe = safe.replace(/(^|[^A-Za-z\u00C0-\u024F])Kākāpō(?=$|[^A-Za-z\u00C0-\u024F])/gi, `$1${kakapoSpoken}`);
+
+                // Translate every Te Reo Māori term/phrase (longest-key-first, Unicode-safe boundaries)
+                for (const [kupu, english] of this.sortedMapEntries) {
+                    const pattern = new RegExp(`(^|[^A-Za-z\\u00C0-\\u024F])${this.escapeRegex(kupu)}(?=$|[^A-Za-z\\u00C0-\\u024F])`, 'gi');
+                    safe = safe.replace(pattern, `$1${english}`);
+                }
+
+                // Clear spoken technical acronyms
+                safe = safe.replace(/\bAIs\b/g, 'A I systems');
+                safe = safe.replace(/\bAI\b/g, 'A I');
+                safe = safe.replace(/\bNZC\b/g, 'New Zealand Curriculum');
+                safe = safe.replace(/\bRGB\b/g, 'R G B');
+
+                // Post-substitution English article & grammar cleanup
+                safe = safe.replace(/\b(a)\s+([aeiou](?!niform|nique|seful|ser|nit|niversity))/gi, (m, art, next) => (art === 'A' ? 'An ' : 'an ') + next);
+                safe = safe.replace(/\b(an)\s+([bcdfghjklmnpqrstvwxyz])/gi, (m, art, next) => (art === 'An' ? 'A ' : 'a ') + next);
+                safe = safe.replace(/\ba New Zealand fur seals\b/gi, 'a New Zealand fur seal');
+                safe = safe.replace(/\s{2,}/g, ' ').trim();
+                return safe;
+            },
+
+            speak(text, highlightEl = null) {
+                try {
+                    if (!('speechSynthesis' in window)) return;
+                    window.speechSynthesis.cancel();
+
+                    const cleaned = this.sanitizeForSpeech(text);
+                    if (!cleaned) return;
+
+                    const utterance = new SpeechSynthesisUtterance(cleaned);
+                    if (this.selectedVoice) utterance.voice = this.selectedVoice;
+                    utterance.lang = (this.selectedVoice && this.selectedVoice.lang) || 'en-NZ';
+                    utterance.rate = SPEED_PRESETS[GameState.speedIndex].rate;
+                    utterance.pitch = 1.0;
+
+                    if (highlightEl) {
+                        utterance.onstart = () => highlightEl.classList.add('tts-active');
+                        utterance.onend = () => highlightEl.classList.remove('tts-active');
+                        utterance.onerror = () => highlightEl.classList.remove('tts-active');
+                    }
+
+                    window.speechSynthesis.speak(utterance);
+                } catch (err) {
+                    console.warn('Speech synthesis skipped safely:', err);
+                }
+            },
+
+            stop() {
+                try {
+                    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                    document.querySelectorAll('.tts-active').forEach(el => el.classList.remove('tts-active'));
+                } catch (_) {}
+            }
+        };
+
+        /* =====================================================================
+           CORE 50 CONCEPTS (10 LEVELS × 5 INQUIRIES) — AGES 10–12 (NZC L3–4)
+           Every question includes:
+             - Grounded Aotearoa scenario prompt (18–32 words)
+             - 1 correct answer + 2 plausible misconceptions (shuffled at render)
+             - Diagnostic Field Clue (hint) for Germane Load on misconception
+             - Explanatory Schema Takeaway (successMsg) on mastery
+           ===================================================================== */
+        const levelsData = [
+            {
+                id: 1,
+                stage: 'Seed',
+                title: '1. Seed: Digital Intelligence',
+                icon: '🌱',
+                subject: 'AI Foundations',
+                characterId: 'svg-kakapo',
+                levelSummary: 'You mastered how computing systems process inputs and how human engineers build Artificial Intelligence.',
+                questions: [
+                    {
+                        instruction: 'Ranger teams place solar acoustic recorders inside a remote Aotearoa ngahere. What makes a computer inside that recorder a computing system rather than a simple battery?',
+                        visualEmoji: '💻',
+                        visualTag: 'Computing System',
+                        options: [
+                            'It takes in inputs, processes instructions, and produces useful outputs.',
+                            'It only stores electricity until a ranger arrives to play sounds back.',
+                            'It uses a built-in wireless internet connection to think independently.'
+                        ],
+                        correctAnswer: 'It takes in inputs, processes instructions, and produces useful outputs.',
+                        hint: 'Field Clue: Think about the three-step cycle every computer follows — gathering data, following code, and outputting a result.',
+                        successMsg: 'Ka pai! Every computer follows an Input, Process, and Output cycle to turn raw signals into useful information.'
+                    },
+                    {
+                        instruction: 'While tramping a muddy track, your biological brain adapts instantly to slippery roots. How does a silicon computer processor handle new situations differently from your brain?',
+                        visualEmoji: '🧠',
+                        visualTag: 'Human vs. Silicon',
+                        options: [
+                            'It relies on coded instructions and data patterns rather than conscious awareness.',
+                            'It grows new physical brain cells each time a user opens an application.',
+                            'It understands real-world danger instinctively before any software is installed.'
+                        ],
+                        correctAnswer: 'It relies on coded instructions and data patterns rather than conscious awareness.',
+                        hint: 'Field Clue: Ask yourself whether a computer chip has lived awareness or whether it strictly executes mathematical instructions.',
+                        successMsg: 'Exactly right! Human brains combine consciousness and intuition, while computers compute fast mathematical rules and patterns.'
+                    },
+                    {
+                        instruction: 'A hut timer rings at 6:00 AM daily, whereas a sanctuary app spots rare Kākāpō booms from storm noise. What makes the sanctuary app Artificial Intelligence?',
+                        visualEmoji: '📡',
+                        visualTag: 'Rules vs. AI',
+                        options: [
+                            'It adapts by recognising complex patterns in messy data rather than one fixed trigger.',
+                            'It runs on newer solar hardware and displays a brighter screen interface.',
+                            'It works automatically without needing any electricity or software updates.'
+                        ],
+                        correctAnswer: 'It adapts by recognising complex patterns in messy data rather than one fixed trigger.',
+                        hint: 'Field Clue: Compare a rigid single clock trigger against software that interprets variable, unpredictable audio signals.',
+                        successMsg: 'Well spotted! Standard automation follows fixed triggers, while AI interprets complex, changing patterns in real-world data.'
+                    },
+                    {
+                        instruction: 'At your kura science showcase, your whānau asks what "Artificial Intelligence" actually means. Which explanation is the most scientifically accurate?',
+                        visualEmoji: '💡',
+                        visualTag: 'Defining AI',
+                        options: [
+                            'Computer systems designed to perform tasks that usually need human pattern recognition or decisions.',
+                            'Mechanical robots that have developed human emotions and independent free will.',
+                            'Any digital device connected to Wi-Fi, including calculators and television remotes.'
+                        ],
+                        correctAnswer: 'Computer systems designed to perform tasks that usually need human pattern recognition or decisions.',
+                        hint: 'Field Clue: Focus on the kinds of cognitive tasks AI mimics — like recognising images or predicting patterns — without attributing human feelings.',
+                        successMsg: 'Schema locked in! AI is software engineered to tackle pattern, language, or decision tasks normally associated with human intelligence.'
+                    },
+                    {
+                        instruction: 'A conservation AI begins flagging harmless raindrops as endangered bird calls. Who is ultimately responsible for building, training, and correcting that digital model?',
+                        visualEmoji: '👩🏽‍💻',
+                        visualTag: 'Human Builders',
+                        options: [
+                            'Human engineers, scientists, and community Kaitiaki who design and audit the system.',
+                            'The computer hardware manufacturer alone, because chips decide how software learns.',
+                            'The AI itself, since intelligent software chooses its own conservation goals.'
+                        ],
+                        correctAnswer: 'Human engineers, scientists, and community Kaitiaki who design and audit the system.',
+                        hint: 'Field Clue: Remember that AI systems never invent their own purpose; people choose the training data and accuracy standards.',
+                        successMsg: 'Ka pai! Humans remain the architects and guardians behind every AI system, setting its data, goals, and safety checks.'
+                    }
+                ]
+            },
+            {
+                id: 2,
+                stage: 'Seed',
+                title: '2. Seed: Machines & Humans',
+                icon: '🌊',
+                subject: 'Capabilities & Limits',
+                characterId: 'svg-kekeno',
+                levelSummary: 'You distinguished narrow machine strengths from genuine human emotion, creativity, and ethical leadership.',
+                questions: [
+                    {
+                        instruction: 'Marine biologists deploy an AI camera buoy to monitor a coastal Kekeno colony through winter nights. What key operational advantage does the AI provide?',
+                        visualEmoji: '🛰️',
+                        visualTag: '24/7 Monitoring',
+                        options: [
+                            'It can process repetitive sensor feeds continuously without fatigue or sleep.',
+                            'It understands marine ecology better than experienced coastal biologists.',
+                            'It repairs storm damage to its own waterproof camera lens automatically.'
+                        ],
+                        correctAnswer: 'It can process repetitive sensor feeds continuously without fatigue or sleep.',
+                        hint: 'Field Clue: Think about what tires humans out during round-the-clock wildlife observation that never affects software.',
+                        successMsg: 'Spot on! Continuous, tireless monitoring frees human scientists to focus on complex conservation decisions.'
+                    },
+                    {
+                        instruction: 'After you complete a maths challenge, an AI study assistant replies, "I feel so proud of your hard work today!" What is actually happening?',
+                        visualEmoji: '💬',
+                        visualTag: 'Simulated Empathy',
+                        options: [
+                            'It generated encouraging words from language patterns without experiencing real emotions.',
+                            'It genuinely feels joyful inside its processor whenever a student scores highly.',
+                            'A live human teacher is secretly typing every encouraging message behind the screen.'
+                        ],
+                        correctAnswer: 'It generated encouraging words from language patterns without experiencing real emotions.',
+                        hint: 'Field Clue: Separate friendly wording printed on a screen from genuine biological feelings inside a living mind.',
+                        successMsg: 'Sharp thinking! AI can mimic polite, encouraging tone using language patterns, yet it has zero real feelings or consciousness.'
+                    },
+                    {
+                        instruction: 'An underwater rover maps kelp forests around Aotearoa while software aboard identifies invasive seaweed. How do the robot and the AI relate?',
+                        visualEmoji: '🦾',
+                        visualTag: 'Hardware & Software',
+                        options: [
+                            'The rover is the physical robotic body, while the AI is the decision software guiding it.',
+                            'Every physical robot automatically contains advanced AI even if it only moves on rails.',
+                            'AI and robotics mean the exact same thing and cannot exist without each other.'
+                        ],
+                        correctAnswer: 'The rover is the physical robotic body, while the AI is the decision software guiding it.',
+                        hint: 'Field Clue: Distinguish between physical parts that move in water and the software code that analyses camera images.',
+                        successMsg: 'Ka pai! Robotics provides physical sensors and movement, whereas AI provides the software intelligence that interprets data.'
+                    },
+                    {
+                        instruction: 'Before school, your whānau checks traffic routing, filters junk emails, and asks a smart speaker the weather. What do these everyday tools share?',
+                        visualEmoji: '🏡',
+                        visualTag: 'Everyday Narrow AI',
+                        options: [
+                            'Each uses narrow AI trained to perform one specific practical task reliably.',
+                            'They all share one giant general-purpose brain that controls every home appliance.',
+                            'They operate purely on fixed timetables without analysing live data.'
+                        ],
+                        correctAnswer: 'Each uses narrow AI trained to perform one specific practical task reliably.',
+                        hint: 'Field Clue: Notice how each tool excels at one focused job—like predicting traffic or filtering spam—rather than doing everything.',
+                        successMsg: 'Great insight! Most real-world AI today is "narrow AI," specialised to solve one well-defined problem efficiently.'
+                    },
+                    {
+                        instruction: 'An AI can scan ten thousand historic photos of Aotearoa in seconds. Why do communities still rely on human Kaitiaki to guide local decisions?',
+                        visualEmoji: '🤝',
+                        visualTag: 'Human Judgment',
+                        options: [
+                            'Humans bring lived cultural values, empathy, imagination, and moral accountability.',
+                            'Computers are unable to store large photo collections without losing resolution.',
+                            'AI software refuses to process historical documents older than twenty years.'
+                        ],
+                        correctAnswer: 'Humans bring lived cultural values, empathy, imagination, and moral accountability.',
+                        hint: 'Field Clue: Ask what qualities are needed for ethical community choices that fast mathematical calculation alone cannot supply.',
+                        successMsg: 'Schema strengthened! Speed belongs to machines, but wisdom, empathy, and ethical care belong to human communities.'
+                    }
+                ]
+            },
+            {
+                id: 3,
+                stage: 'Sprout',
+                title: '3. Sprout: Data & Patterns',
+                icon: '🧩',
+                subject: 'Data Literacy',
+                characterId: 'svg-kiwi',
+                levelSummary: 'You uncovered how training datasets, pattern recognition, and generalisation power intelligent systems.',
+                questions: [
+                    {
+                        instruction: 'Sanctuary rangers want an AI to recognise nocturnal Kiwi calls amidst wind and rain. How does the model learn to spot a Kiwi call accurately?',
+                        visualEmoji: '🎧',
+                        visualTag: 'Training Examples',
+                        options: [
+                            'By analysing thousands of labelled audio recordings of Kiwi calls and forest noise.',
+                            'By reading a single dictionary sentence explaining what a Kiwi bird looks like.',
+                            'By listening once to a ranger whistle and immediately mastering every bird call.'
+                        ],
+                        correctAnswer: 'By analysing thousands of labelled audio recordings of Kiwi calls and forest noise.',
+                        hint: 'Field Clue: Consider whether one brief description is enough to separate real calls from storms, or if many varied examples are needed.',
+                        successMsg: 'Ka pai! AI models learn robust acoustic patterns by training on large, varied sets of labelled examples.'
+                    },
+                    {
+                        instruction: 'A freshwater monitoring AI notices that river cloudiness spikes six hours after heavy upland rain every autumn. Which core AI capability is it demonstrating?',
+                        visualEmoji: '📈',
+                        visualTag: 'Pattern Recognition',
+                        options: [
+                            'Pattern recognition—detecting recurring statistical relationships across time.',
+                            'Physical water filtration—cleaning sediment out of the catchment automatically.',
+                            'Random guessing—picking likely river levels without inspecting past records.'
+                        ],
+                        correctAnswer: 'Pattern recognition—detecting recurring statistical relationships across time.',
+                        hint: 'Field Clue: Look at how the system links a repeating cause (heavy rain) with a predictable later measurement (turbidity).',
+                        successMsg: 'Spot on! Detecting repeating relationships across measurements is the foundation of pattern recognition.'
+                    },
+                    {
+                        instruction: 'After training on 10,000 labelled native leaf photos, a botanical app correctly identifies a fern leaf you just photographed. Why does this work?',
+                        visualEmoji: '🌿',
+                        visualTag: 'Generalisation',
+                        options: [
+                            'It generalised recurring vein and edge features rather than memorising one exact photo.',
+                            'Your exact new photograph was already saved inside the app before you took it.',
+                            'The app guessed randomly and happened to choose the most popular Aotearoa plant.'
+                        ],
+                        correctAnswer: 'It generalised recurring vein and edge features rather than memorising one exact photo.',
+                        hint: 'Field Clue: Think about how learning general shapes and textures lets a model recognise a brand-new example it has never seen.',
+                        successMsg: 'Awesome grasp! Generalisation lets a trained model apply learned features to fresh, unseen real-world inputs.'
+                    },
+                    {
+                        instruction: 'Your kura team builds a coastal weather project using tide tables, wind-speed logs, and sky photos. Which statement best defines "data"?',
+                        visualEmoji: '📊',
+                        visualTag: 'What Is Data?',
+                        options: [
+                            'Recorded facts, measurements, images, or signals that computers can store and analyse.',
+                            'Only numeric spreadsheets typed into a school mathematics workbook.',
+                            'The metal cables and routers that carry electricity between classrooms.'
+                        ],
+                        correctAnswer: 'Recorded facts, measurements, images, or signals that computers can store and analyse.',
+                        hint: 'Field Clue: Check whether photos and wind logs count alongside numbers as structured information for analysis.',
+                        successMsg: 'Ka pai! Data includes numbers, text, audio, and images—any recorded evidence a system can process.'
+                    },
+                    {
+                        instruction: 'Historians digitise local pūrākau, community interviews, and newspaper reports for a research tool. Can written words act as data for an AI?',
+                        visualEmoji: '📖',
+                        visualTag: 'Text as Data',
+                        options: [
+                            'Yes—text is converted into numerical tokens so AI can map patterns between words.',
+                            'No—computers can only analyse bar charts and temperature readings, never language.',
+                            'Only if every sentence is shortened into single capitalised keywords first.'
+                        ],
+                        correctAnswer: 'Yes—text is converted into numerical tokens so AI can map patterns between words.',
+                        hint: 'Field Clue: Think about how chatbots and search engines work—they must turn written words into numbers behind the scenes.',
+                        successMsg: 'Brilliant! Language models convert text into numerical representations called tokens so they can analyse meaning patterns.'
+                    }
+                ]
+            },
+            {
+                id: 4,
+                stage: 'Sprout',
+                title: '4. Sprout: Pixels & Algorithms',
+                icon: '📋',
+                subject: 'Representation & Logic',
+                characterId: 'svg-huntaway',
+                levelSummary: 'You saw how computers encode images as RGB pixel grids and execute structured algorithms to classify objects.',
+                questions: [
+                    {
+                        instruction: 'A farm drone photographs dry brown hills beside lush green riparian strips. How does the computer actually store those colours for AI analysis?',
+                        visualEmoji: '🎨',
+                        visualTag: 'RGB Colour Data',
+                        options: [
+                            'As numerical Red, Green, and Blue intensity values representing each tiny point.',
+                            'As microscopic ink pigments saved directly inside the drone memory card.',
+                            'By writing colour names like "forest green" onto every single centimetre of pasture.'
+                        ],
+                        correctAnswer: 'As numerical Red, Green, and Blue intensity values representing each tiny point.',
+                        hint: 'Field Clue: Computers only process numbers—think about the three primary light channels screens and cameras use.',
+                        successMsg: 'Spot on! Digital cameras convert light into numerical RGB values so algorithms can measure colour and vegetation health.'
+                    },
+                    {
+                        instruction: 'A trail camera captures a farm Huntaway beside a predator trap. How does an image-recognition AI inspect that photograph?',
+                        visualEmoji: '🔬',
+                        visualTag: 'Pixels & Grids',
+                        options: [
+                            'By scanning a grid of tiny coloured dots called pixels to detect edges and shapes.',
+                            'By opening a built-in magnifying glass to view the physical photograph from above.',
+                            'By reading the camera date stamp to guess which animal usually walks past.'
+                        ],
+                        correctAnswer: 'By scanning a grid of tiny coloured dots called pixels to detect edges and shapes.',
+                        hint: 'Field Clue: Zoom closely into any digital photograph—what tiny square building blocks make up the whole image?',
+                        successMsg: 'Ka pai! Every digital image is a mathematical grid of pixels whose brightness changes reveal edges, textures, and objects.'
+                    },
+                    {
+                        instruction: 'A community recycling plant uses an AI optical arm to separate clear plastic bottles, aluminium cans, and green glass. What AI task is this?',
+                        visualEmoji: '♻️',
+                        visualTag: 'Classification',
+                        options: [
+                            'Classification—assigning each detected item to a learned category based on features.',
+                            'Text generation—inventing brand-new recycling slogans for every bottle.',
+                            'Weather forecasting—predicting tomorrow’s rainfall from factory humidity.'
+                        ],
+                        correctAnswer: 'Classification—assigning each detected item to a learned category based on features.',
+                        hint: 'Field Clue: Notice the robotic arm is placing each incoming object into one of several predefined groups.',
+                        successMsg: 'Exactly! Classification sorts items into distinct categories by comparing measured features against trained examples.'
+                    },
+                    {
+                        instruction: 'In Digital Technologies class, your teacher asks you to design an algorithm before coding. Which description accurately defines an algorithm?',
+                        visualEmoji: '🧭',
+                        visualTag: 'Algorithms',
+                        options: [
+                            'A clear, ordered step-by-step set of rules or instructions to solve a problem.',
+                            'A secret computer virus that hides inside downloaded classroom games.',
+                            'A special kind of high-speed fibre cable buried beneath city streets.'
+                        ],
+                        correctAnswer: 'A clear, ordered step-by-step set of rules or instructions to solve a problem.',
+                        hint: 'Field Clue: Compare it to an exact recipe or navigation procedure where the sequence of steps determines the outcome.',
+                        successMsg: 'Schema locked in! An algorithm is a precise sequence of logical steps designed to accomplish a specific task.'
+                    },
+                    {
+                        instruction: 'Suppose a simple sorting algorithm groups orchard produce strictly by redness and ignores shape. What mistake will it make when a ripe red tomato arrives?',
+                        visualEmoji: '🍎',
+                        visualTag: 'Feature Limits',
+                        options: [
+                            'It will misclassify the tomato alongside red apples because one feature is too narrow.',
+                            'It will taste the tomato automatically to verify whether it belongs in fruit crates.',
+                            'It will delete all red apples from its database to avoid confusion.'
+                        ],
+                        correctAnswer: 'It will misclassify the tomato alongside red apples because one feature is too narrow.',
+                        hint: 'Field Clue: If a rule only checks colour, two different objects sharing the same colour will land in the exact same bin.',
+                        successMsg: 'Sharp diagnosis! Relying on a single feature causes classification errors; stronger models combine multiple features like shape, size, and texture.'
+                    }
+                ]
+            },
+            {
+                id: 5,
+                stage: 'Sprout',
+                title: '5. Sprout: Voice & Language',
+                icon: '🗣️',
+                subject: 'Speech & NLP',
+                characterId: 'svg-kea',
+                levelSummary: 'You traced how voice AI converts sound waves to text, detects user intent, and must honour Te Reo Māori respectfully.',
+                questions: [
+                    {
+                        instruction: 'You ask a smart tablet about alpine Kea habitats. Which component acts as the digital ear converting sound vibrations into electrical data?',
+                        visualEmoji: '🎤',
+                        visualTag: 'Audio Input',
+                        options: [
+                            'The microphone sensor, which samples air vibrations into digital waveforms.',
+                            'The screen backlight, which detects lip movements whenever you look at it.',
+                            'The charging port, which measures room noise through the wall socket.'
+                        ],
+                        correctAnswer: 'The microphone sensor, which samples air vibrations into digital waveforms.',
+                        hint: 'Field Clue: Identify the hardware input sensor built specifically to capture acoustic pressure waves.',
+                        successMsg: 'Ka pai! Microphones turn physical sound waves into digital signals that speech-recognition software can inspect.'
+                    },
+                    {
+                        instruction: 'While driving through Arthur’s Pass, a navigation app announces road warnings aloud. Which process turns stored digital text back into spoken sound?',
+                        visualEmoji: '🔊',
+                        visualTag: 'Speech Synthesis',
+                        options: [
+                            'Text-to-Speech synthesis driving the speaker to generate audible sound waves.',
+                            'Optical character scanning photographing road signs through the car stereo.',
+                            'A live radio announcer watching your car’s GPS marker from a studio.'
+                        ],
+                        correctAnswer: 'Text-to-Speech synthesis driving the speaker to generate audible sound waves.',
+                        hint: 'Field Clue: Think of the reverse of speech recognition—turning written words into synthesised audio output.',
+                        successMsg: 'Well done! Text-to-Speech (TTS) transforms written sentences into spoken audio waveforms through a speaker.'
+                    },
+                    {
+                        instruction: 'Even in a noisy classroom, dictation software turns your spoken sentence into written text. How does automatic speech recognition achieve this?',
+                        visualEmoji: '〰️',
+                        visualTag: 'Phoneme Matching',
+                        options: [
+                            'It matches acoustic patterns to language sounds (phonemes) and likely word sequences.',
+                            'It reads brainwaves through the headphones before you begin speaking.',
+                            'It compares your entire paragraph against one pre-recorded clip of your voice.'
+                        ],
+                        correctAnswer: 'It matches acoustic patterns to language sounds (phonemes) and likely word sequences.',
+                        hint: 'Field Clue: Speech AI breaks audio slices into tiny speech sounds and uses context to pick the most probable words.',
+                        successMsg: 'Great understanding! Speech recognition combines acoustic phoneme matching with language context to handle accents and background noise.'
+                    },
+                    {
+                        instruction: 'You say "Set a ten-minute baking timer" to a voice assistant. Why does it launch a countdown instead of reading a dictionary article about timers?',
+                        visualEmoji: '⏱️',
+                        visualTag: 'Intent Recognition',
+                        options: [
+                            'Natural Language Processing identifies your action intent ("set timer") and key value ("10 minutes").',
+                            'Voice assistants ignore every word except numbers and always start countdowns.',
+                            'It only checks the first word of a sentence and guesses the rest randomly.'
+                        ],
+                        correctAnswer: 'Natural Language Processing identifies your action intent ("set timer") and key value ("10 minutes").',
+                        hint: 'Field Clue: Think about how the system extracts both what you want done (the intent) and the specific detail (the duration).',
+                        successMsg: 'Spot on! Intent recognition maps natural everyday phrasing to structured software actions and parameters.'
+                    },
+                    {
+                        instruction: 'A team develops an AI tool to help learners practise Te Reo Māori. What is essential to keep the language tool accurate and culturally respectful?',
+                        visualEmoji: '🌏',
+                        visualTag: 'Te Reo & Care',
+                        options: [
+                            'Partnering with fluent Māori speakers and respecting Mātauranga Māori and data sovereignty.',
+                            'Translating word-for-word from English without checking grammar or cultural context.',
+                            'Removing all macrons from vowels so standard keyboards process words faster.'
+                        ],
+                        correctAnswer: 'Partnering with fluent Māori speakers and respecting Mātauranga Māori and data sovereignty.',
+                        hint: 'Field Clue: Macrons change word meanings and Te Reo Māori is a taonga—who holds authentic authority over how it is taught?',
+                        successMsg: 'Ka pai! Respectful language AI protects macrons, honours cultural context, and is guided by Indigenous language custodians.'
+                    }
+                ]
+            },
+            {
+                id: 6,
+                stage: 'Sprout',
+                title: '6. Sprout: Errors & Autonomy',
+                icon: '🚗',
+                subject: 'Feedback & Robotics',
+                characterId: 'svg-whio',
+                levelSummary: 'You explored how iterative retraining improves models and how autonomous systems fuse sensors with hard safety rules.',
+                questions: [
+                    {
+                        instruction: 'Your kura wildlife classifier mislabels a rare Whio in a braided river as a common mallard duck. What is the best engineering next step?',
+                        visualEmoji: '🛠️',
+                        visualTag: 'Correcting Errors',
+                        options: [
+                            'Audit why it erred and retrain the model with clearer, accurately labelled Whio examples.',
+                            'Delete the whole conservation project because an AI that makes one error cannot improve.',
+                            'Trust the AI label over the ranger’s binoculars because computers are always objective.'
+                        ],
+                        correctAnswer: 'Audit why it erred and retrain the model with clearer, accurately labelled Whio examples.',
+                        hint: 'Field Clue: Errors reveal gaps in training data—how do scientists strengthen a model once they spot a mistake?',
+                        successMsg: 'Great scientific mindset! Analysing mistakes and adding better labelled data is how machine learning models become more reliable.'
+                    },
+                    {
+                        instruction: 'A student repeats the exact same failing test on an AI model five times without changing its data or settings. Why does its accuracy stay stuck?',
+                        visualEmoji: '🔄',
+                        visualTag: 'Iterative Training',
+                        options: [
+                            'A model only improves when engineers adjust its training data, features, or algorithm.',
+                            'The computer feels discouraged and refuses to cooperate until the next morning.',
+                            'Software accuracy automatically doubles after ten identical retries.'
+                        ],
+                        correctAnswer: 'A model only improves when engineers adjust its training data, features, or algorithm.',
+                        hint: 'Field Clue: Remember that running the exact same mathematical weights on the same input yields the same result.',
+                        successMsg: 'Exactly! Meaningful improvement requires feedback loops that upgrade data quality or model architecture.'
+                    },
+                    {
+                        instruction: 'An autonomous electric shuttle navigates a wet Wellington street with cyclists and buses. How does it sense its surroundings in real time?',
+                        visualEmoji: '📸',
+                        visualTag: 'Sensor Fusion',
+                        options: [
+                            'By fusing live inputs from cameras, radar, and LiDAR depth sensors to map nearby objects.',
+                            'By downloading a static street photo taken once a year and memorising it.',
+                            'By listening solely to car horns to figure out where other vehicles are.'
+                        ],
+                        correctAnswer: 'By fusing live inputs from cameras, radar, and LiDAR depth sensors to map nearby objects.',
+                        hint: 'Field Clue: Think about why combining multiple live sensing tools (vision + distance) is safer in rain and traffic.',
+                        successMsg: 'Ka pai! Sensor fusion combines cameras, radar, and LiDAR so autonomous systems build a live 3D map of changing roads.'
+                    },
+                    {
+                        instruction: 'When the shuttle’s sensors detect a red traffic signal and a pedestrian stepping off the kerb, what happens inside its perception-to-action loop?',
+                        visualEmoji: '🛑',
+                        visualTag: 'Perception to Action',
+                        options: [
+                            'Object detection triggers a high-priority braking command smoothly before the crossing.',
+                            'It flashes its headlights and waits for the pedestrian to step backward first.',
+                            'It accelerates slightly to clear the intersection before the light changes again.'
+                        ],
+                        correctAnswer: 'Object detection triggers a high-priority braking command smoothly before the crossing.',
+                        hint: 'Field Clue: In safety-critical robotics, sensing a hazard must immediately flow into a protective control action.',
+                        successMsg: 'Safety first! Autonomous systems link real-time perception directly to strict hazard-avoidance control actions.'
+                    },
+                    {
+                        instruction: 'Why do autonomous vehicle engineers pair learned AI vision models with strict hard-coded safety rules like "always halt on red signals"?',
+                        visualEmoji: '🚦',
+                        visualTag: 'Safety Guardrails',
+                        options: [
+                            'Hard-coded guardrails guarantee predictable safety even when AI encounters rare edge cases.',
+                            'AI cameras cannot recognise the colour red unless traffic lights blink rapidly.',
+                            'Hard-coded rules are only added to save battery power on downhill roads.'
+                        ],
+                        correctAnswer: 'Hard-coded guardrails guarantee predictable safety even when AI encounters rare edge cases.',
+                        hint: 'Field Clue: Pattern-based models estimate probabilities, while safety-critical laws need non-negotiable boundaries.',
+                        successMsg: 'Smart systems thinking! Pairing flexible AI perception with firm safety guardrails protects people during unexpected situations.'
+                    }
+                ]
+            },
+            {
+                id: 7,
+                stage: 'Stem',
+                title: '7. Stem: Modern AI Systems',
+                icon: '🕸️',
+                subject: 'Machine Learning & GenAI',
+                characterId: 'svg-tui',
+                levelSummary: 'You unpacked how Machine Learning, neural networks, and generative AI create text and images—and why hallucinations happen.',
+                questions: [
+                    {
+                        instruction: 'How does Machine Learning differ fundamentally from traditional rule-based programming written line by line by a coder?',
+                        visualEmoji: '⚙️',
+                        visualTag: 'Machine Learning',
+                        options: [
+                            'Instead of hand-coding every rule, the model adjusts its own parameters from training data.',
+                            'Machine Learning requires zero human engineers and writes hardware circuits physically.',
+                            'Traditional programs cannot perform addition or sorting without Machine Learning.'
+                        ],
+                        correctAnswer: 'Instead of hand-coding every rule, the model adjusts its own parameters from training data.',
+                        hint: 'Field Clue: Contrast writing explicit "if-then" instructions manually versus letting math discover patterns from examples.',
+                        successMsg: 'Schema unlocked! Machine Learning infers mathematical patterns directly from data rather than relying solely on hand-written rules.'
+                    },
+                    {
+                        instruction: 'Modern deep-learning AI uses "artificial neural networks." Why did scientists name this mathematical architecture after biological neurons?',
+                        visualEmoji: '🕸️',
+                        visualTag: 'Neural Networks',
+                        options: [
+                            'Layers of connected numerical nodes pass weighted signals forward to recognise complex patterns.',
+                            'They contain microscopic living nerve cells grown inside laboratory petri dishes.',
+                            'They literally connect human brains together using wireless classroom headsets.'
+                        ],
+                        correctAnswer: 'Layers of connected numerical nodes pass weighted signals forward to recognise complex patterns.',
+                        hint: 'Field Clue: Focus on the structural metaphor—many simple connected units passing weighted signals across layers.',
+                        successMsg: 'Ka pai! Neural networks are layered math webs where weighted connections gradually capture everything from edges to full concepts.'
+                    },
+                    {
+                        instruction: 'You prompt a generative image AI to draw a Tūī perched in a blooming Kōwhai tree. How does the model produce that brand-new picture?',
+                        visualEmoji: '🖌️',
+                        visualTag: 'Generative Art',
+                        options: [
+                            'It synthesises new pixels by combining learned visual patterns from millions of training images.',
+                            'It secretly hires a human illustrator online to sketch the bird within five seconds.',
+                            'It searches the internet and copies one existing photographer’s file unchanged.'
+                        ],
+                        correctAnswer: 'It synthesises new pixels by combining learned visual patterns from millions of training images.',
+                        hint: 'Field Clue: Generative models build fresh outputs probabilistically from learned features rather than fetching one stored file.',
+                        successMsg: 'Well understood! Generative image models synthesise original pixel arrangements guided by statistical patterns learned during training.'
+                    },
+                    {
+                        instruction: 'How does a Large Language Model (LLM) compose a cohesive paragraph explaining Aotearoa ecosystems when you enter a question?',
+                        visualEmoji: '📝',
+                        visualTag: 'Next-Token Prediction',
+                        options: [
+                            'It repeatedly predicts the most probable next word-piece (token) based on context patterns.',
+                            'It opens a locked textbook inside your computer and reads the exact chapter verbatim.',
+                            'It understands biological ecosystems through personal field trips in the bush.'
+                        ],
+                        correctAnswer: 'It repeatedly predicts the most probable next word-piece (token) based on context patterns.',
+                        hint: 'Field Clue: Remember the core engine of an LLM—sequential statistical prediction of the next piece of text.',
+                        successMsg: 'Spot on! Large Language Models generate fluent explanations by predicting likely token sequences conditioned on your prompt.'
+                    },
+                    {
+                        instruction: 'An AI chatbot confidently invents a fake New Zealand bird species and cites a book that does not exist. Why does this "hallucination" occur?',
+                        visualEmoji: '💭',
+                        visualTag: 'AI Hallucinations',
+                        options: [
+                            'It predicts plausible-sounding words without truly knowing whether a statement is factually true.',
+                            'The chatbot intentionally enjoys tricking students to make science homework harder.',
+                            'A loose keyboard cable scrambled the letters after the AI checked real facts.'
+                        ],
+                        correctAnswer: 'It predicts plausible-sounding words without truly knowing whether a statement is factually true.',
+                        hint: 'Field Clue: Connect next-word probability with truth—something can sound smooth and confident without being verified fact.',
+                        successMsg: 'Crucial media-literacy insight! Because chatbots predict plausible text rather than verifying truth, confident errors called hallucinations can occur.'
+                    }
+                ]
+            },
+            {
+                id: 8,
+                stage: 'Stem',
+                title: '8. Stem: AI in Aotearoa',
+                icon: '🔮',
+                subject: 'Applied Prediction',
+                characterId: 'svg-ruru',
+                levelSummary: 'You saw how predictive AI supports meteorology, healthcare, sustainable farming, and Aotearoa biodiversity conservation.',
+                questions: [
+                    {
+                        instruction: 'Meteorologists use AI models to forecast severe Cook Strait gales days in advance. What allows these models to predict approaching storms?',
+                        visualEmoji: '⛈️',
+                        visualTag: 'Predictive Modelling',
+                        options: [
+                            'Analysing vast historical weather records alongside live satellite pressure and wind data.',
+                            'Controlling ocean currents directly so storms follow scheduled coastal tracks.',
+                            'Averaging the temperature from one single backyard thermometer in Wellington.'
+                        ],
+                        correctAnswer: 'Analysing vast historical weather records alongside live satellite pressure and wind data.',
+                        hint: 'Field Clue: Accurate forecasting combines huge archives of past weather behaviour with real-time atmospheric measurements.',
+                        successMsg: 'Ka pai! Predictive models spot subtle atmospheric patterns across historical and live data to warn communities early.'
+                    },
+                    {
+                        instruction: 'In a hospital, an AI imaging tool highlights tiny anomalies on lung X-rays for a specialist doctor. What is the safest way to use this tool?',
+                        visualEmoji: '🩺',
+                        visualTag: 'Human-in-the-Loop',
+                        options: [
+                            'As a decision-support assistant while a qualified clinician makes the final diagnosis.',
+                            'To replace human doctors completely so patients never need to speak with clinicians.',
+                            'Only for printing appointment reminders rather than inspecting medical scans.'
+                        ],
+                        correctAnswer: 'As a decision-support assistant while a qualified clinician makes the final diagnosis.',
+                        hint: 'Field Clue: Think about "human-in-the-loop" safety—how do machine speed and medical expertise complement each other?',
+                        successMsg: 'Spot on! AI acts like a sharp second pair of eyes, while trained clinicians weigh patient context and make accountable decisions.'
+                    },
+                    {
+                        instruction: 'Hawke’s Bay orchardists pair soil-moisture probes and weather forecasts with an AI irrigation scheduler. How does this support Kaitiakitanga of fresh wai?',
+                        visualEmoji: '💧',
+                        visualTag: 'Precision Farming',
+                        options: [
+                            'It delivers water precisely where and when crops need it, preventing wasteful runoff.',
+                            'It keeps sprinklers running nonstop all summer so trees never feel dry.',
+                            'It creates fresh rainwater out of dry air using only smartphone batteries.'
+                        ],
+                        correctAnswer: 'It delivers water precisely where and when crops need it, preventing wasteful runoff.',
+                        hint: 'Field Clue: Consider how measuring exact soil thirst reduces over-watering and protects nearby streams.',
+                        successMsg: 'Awesome connection! Precision agriculture uses sensor data and prediction to grow healthy kai while conserving precious freshwater.'
+                    },
+                    {
+                        instruction: 'Sanctuaries like Rakiura use Computer Vision on night-vision trail cameras to track nocturnal Ruru and invasive stoats. What is Computer Vision?',
+                        visualEmoji: '👁️',
+                        visualTag: 'Computer Vision',
+                        options: [
+                            'AI technology that extracts meaningful objects and species identifications from images or video.',
+                            'Special night-vision goggles worn by conservation rangers while walking tracks.',
+                            'Software that brightens laptop screens automatically when a room gets dark.'
+                        ],
+                        correctAnswer: 'AI technology that extracts meaningful objects and species identifications from images or video.',
+                        hint: 'Field Clue: Look at the task—teaching software to interpret what is inside visual frames automatically.',
+                        successMsg: 'Ka pai! Computer Vision lets sanctuaries monitor wildlife and detect pests rapidly across thousands of camera-trap frames.'
+                    },
+                    {
+                        instruction: 'How can an AI chess engine defeat world champions without experiencing human excitement, fear, or intuition?',
+                        visualEmoji: '♟️',
+                        visualTag: 'Strategic Search',
+                        options: [
+                            'By evaluating millions of future move branches and board positions mathematically at high speed.',
+                            'By peeking at the human player’s eyes through a webcam to read their secret plan.',
+                            'By bending the rules of chess whenever its king is threatened.'
+                        ],
+                        correctAnswer: 'By evaluating millions of future move branches and board positions mathematically at high speed.',
+                        hint: 'Field Clue: Think about how rapid tree-search and position scoring let a machine look far deeper than working memory allows.',
+                        successMsg: 'Brilliant! Game AI pairs deep search trees with learned board evaluations to calculate strong moves far ahead.'
+                    }
+                ]
+            },
+            {
+                id: 9,
+                stage: 'Stem',
+                title: '9. Stem: Fairness & Truth',
+                icon: '⚖️',
+                subject: 'AI Ethics & Media Literacy',
+                characterId: 'svg-takahe',
+                levelSummary: 'You sharpened your critical thinking around algorithmic bias, inclusive datasets, deepfakes, and fact verification.',
+                questions: [
+                    {
+                        instruction: 'Someone claims, "Because AI runs on mathematics, its decisions are automatically fair and completely unbiased." How should a critical thinker respond?',
+                        visualEmoji: '⚖️',
+                        visualTag: 'Myth of Neutrality',
+                        options: [
+                            'Disagree—AI can inherit and amplify unfair patterns present in human-selected training data.',
+                            'Agree—mathematical formulas erase all human mistakes automatically during training.',
+                            'Agree—computers only become unfair if someone drops them on the floor.'
+                        ],
+                        correctAnswer: 'Disagree—AI can inherit and amplify unfair patterns present in human-selected training data.',
+                        hint: 'Field Clue: Remember where training data comes from—if historical data is skewed, what will the math learn to repeat?',
+                        successMsg: 'Essential insight! Algorithms are not automatically neutral; fairness requires deliberate human auditing and representative data.'
+                    },
+                    {
+                        instruction: 'A voice assistant transcribes American accents smoothly yet repeatedly misunderstands New Zealand accents and Māori place names. What caused this algorithmic bias?',
+                        visualEmoji: '🧩',
+                        visualTag: 'Algorithmic Bias',
+                        options: [
+                            'Its training dataset lacked enough balanced voice recordings from New Zealand and Māori speakers.',
+                            'New Zealand microphones vibrate at frequencies that computers cannot physically record.',
+                            'Voice software only learns English words shorter than six letters accurately.'
+                        ],
+                        correctAnswer: 'Its training dataset lacked enough balanced voice recordings from New Zealand and Māori speakers.',
+                        hint: 'Field Clue: Ask whose voices were richly represented during training—and whose voices were left out.',
+                        successMsg: 'Spot on! When groups are underrepresented in training data, AI performs unevenly—creating real-world algorithmic bias.'
+                    },
+                    {
+                        instruction: 'A wildlife AI spots Takahē reliably on sunny days yet fails completely in misty alpine tussock. How should your team fix this performance gap?',
+                        visualEmoji: '🌫️',
+                        visualTag: 'Diverse Datasets',
+                        options: [
+                            'Expand and balance the training dataset with labelled Takahē photos taken in mist, cloud, and snow.',
+                            'Ban rangers from using the conservation app whenever alpine weather turns cloudy.',
+                            'Repaint the app icons brighter yellow so the model sees through fog better.'
+                        ],
+                        correctAnswer: 'Expand and balance the training dataset with labelled Takahē photos taken in mist, cloud, and snow.',
+                        hint: 'Field Clue: A model only handles real-world conditions it has practised on—what is missing from its training examples?',
+                        successMsg: 'Ka pai! Diverse, real-world training data is one of the strongest tools for eliminating blind spots and bias.'
+                    },
+                    {
+                        instruction: 'A viral clip online appears to show a famous New Zealand leader announcing a shocking fake law, yet major news sites report nothing. What AI risk fits?',
+                        visualEmoji: '🎭',
+                        visualTag: 'Deepfakes',
+                        options: [
+                            'Synthetic media or a deepfake—AI-generated video and voice cloning made to deceive viewers.',
+                            'A routine camera battery glitch that accidentally rewrote the speaker’s entire speech.',
+                            'Normal video compression that changes people’s words whenever Wi-Fi slows down.'
+                        ],
+                        correctAnswer: 'Synthetic media or a deepfake—AI-generated video and voice cloning made to deceive viewers.',
+                        hint: 'Field Clue: Generative AI can convincingly mimic real faces and voices—why should you cross-check shocking viral clips?',
+                        successMsg: 'Great media literacy! Deepfakes can fabricate realistic speech and video, so always verify dramatic clips through trusted sources.'
+                    },
+                    {
+                        instruction: 'An AI assistant writes a smooth summary for your Aotearoa history project, including two dates you do not recognise. What is your smartest next step?',
+                        visualEmoji: '🔍',
+                        visualTag: 'Verify Sources',
+                        options: [
+                            'Cross-check those dates against reliable books, museum archives, or trusted reference sites.',
+                            'Paste the AI summary directly into your report because its grammar looks professional.',
+                            'Ask the exact same chatbot "Are you sure?" and trust its answer without outside proof.'
+                        ],
+                        correctAnswer: 'Cross-check those dates against reliable books, museum archives, or trusted reference sites.',
+                        hint: 'Field Clue: Fluent writing is not proof of accuracy—where can you independently confirm historical facts?',
+                        successMsg: 'Ka pai! Critical thinkers treat AI as a brainstorming partner and always verify facts using independent, trustworthy sources.'
+                    }
+                ]
+            },
+            {
+                id: 10,
+                stage: 'Bloom',
+                title: '10. Bloom: Junior Kaitiaki of AI',
+                icon: '👑',
+                subject: 'Systems Design & Leadership',
+                characterId: 'svg-piwakawaka',
+                levelSummary: 'You completed all 50 inquiries, combining technical literacy with ethical leadership and Kaitiakitanga!',
+                questions: [
+                    {
+                        instruction: 'You are specifying rules for a classroom tidy-up robot. Why is "make the floor empty" a risky objective compared to "sort items into labelled bins"?',
+                        visualEmoji: '📐',
+                        visualTag: 'Goal Alignment',
+                        options: [
+                            'A vague goal can cause unintended shortcuts, like sweeping valuable gear into a bin or hallway.',
+                            'Robots cannot understand short sentences unless they contain at least fifty words.',
+                            'Making the floor empty uses ten times more battery electricity than sorting.'
+                        ],
+                        correctAnswer: 'A vague goal can cause unintended shortcuts, like sweeping valuable gear into a bin or hallway.',
+                        hint: 'Field Clue: Think about how literally machines optimise goals—what undesirable shortcut still satisfies "empty floor"?',
+                        successMsg: 'Deep systems thinking! In AI alignment, poorly specified objectives can trigger clever yet harmful shortcuts.'
+                    },
+                    {
+                        instruction: 'A global nature app fails to recognise an endemic Kiwi bird because its training library mostly covers northern-hemisphere birds. How can a Junior Kaitiaki help?',
+                        visualEmoji: '🔎',
+                        visualTag: 'Closing Data Gaps',
+                        options: [
+                            'Contribute ethically gathered, accurately labelled Aotearoa bird datasets with community permission.',
+                            'Rename the Kiwi bird inside the app to match a European forest bird instead.',
+                            'Take one blurry photo at night and assume the app will extrapolate every species.'
+                        ],
+                        correctAnswer: 'Contribute ethically gathered, accurately labelled Aotearoa bird datasets with community permission.',
+                        hint: 'Field Clue: To represent unique Aotearoa taonga fairly, what kind of ethical evidence does the model need?',
+                        successMsg: 'Ka pai! Representative, ethically shared local datasets ensure global AI tools respect and recognise Aotearoa biodiversity.'
+                    },
+                    {
+                        instruction: 'A coastal group wants AI to remove microplastics from a rocky beach. Why is a smart cloud algorithm alone insufficient to complete the cleanup?',
+                        visualEmoji: '🏖️',
+                        visualTag: 'Embodied Hardware',
+                        options: [
+                            'Software can detect plastic, but physical robotic hardware or human hands must collect it safely.',
+                            'Cloud algorithms stop running automatically whenever they are near salty sea air.',
+                            'AI cannot analyse beach photographs unless the sand is completely flat and dry.'
+                        ],
+                        correctAnswer: 'Software can detect plastic, but physical robotic hardware or human hands must collect it safely.',
+                        hint: 'Field Clue: Distinguish digital analysis in the cloud from physical action on an uneven shoreline.',
+                        successMsg: 'Spot on! Real-world impact bridges digital intelligence with safe physical tools—and caring human teamwork.'
+                    },
+                    {
+                        instruction: 'Your team designs an AI study helper for your kura. Which core design principle best reflects Manaakitanga and Kaitiakitanga?',
+                        visualEmoji: '🛡️',
+                        visualTag: 'Ethical Design',
+                        options: [
+                            'Prioritise student privacy, safety, inclusivity, and transparent explanations of how the AI works.',
+                            'Collect as much personal student data as possible to sell advertisements later.',
+                            'Hide when AI is being used so learners think every message comes from a teacher.'
+                        ],
+                        correctAnswer: 'Prioritise student privacy, safety, inclusivity, and transparent explanations of how the AI works.',
+                        hint: 'Field Clue: Think about what protects people’s dignity, privacy, and trust when welcoming technology into a school.',
+                        successMsg: 'Ka pai! Ethical AI guided by Manaakitanga protects privacy, welcomes all learners, and stays honest about its limits.'
+                    },
+                    {
+                        instruction: 'When an AI system makes a serious mistake in healthcare, conservation, or education, who holds ultimate ethical accountability?',
+                        visualEmoji: '👑',
+                        visualTag: 'Human Accountability',
+                        options: [
+                            'The humans and organisations who built, deployed, and oversaw the AI system.',
+                            'The AI software itself, because algorithms should face legal penalties independently.',
+                            'Nobody at all, since computer errors are unavoidable acts of nature.'
+                        ],
+                        correctAnswer: 'The humans and organisations who built, deployed, and oversaw the AI system.',
+                        hint: 'Field Clue: Tools cannot take moral responsibility—trace accountability back to the decision-makers who chose and deployed the tool.',
+                        successMsg: 'Tino pai rawa atu! Technology serves people—humans always hold ultimate responsibility as Kaitiaki of AI.'
+                    }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           UTILITIES: FISHER-YATES SHUFFLE & ECO-TECH CONFETTI
+           ===================================================================== */
+        function shuffleArray(items) {
+            const arr = items.slice();
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function burstEcoTechConfetti(x, y) {
+            const symbols = ['🌿', '✨', '1', '0', '🍃', '💡'];
+            const colors = ['#059669', '#0d9488', '#d97706', '#10b981', '#047857'];
+            for (let i = 0; i < 22; i++) {
+                const p = document.createElement('div');
+                p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                p.className = 'particle text-xl sm:text-2xl drop-shadow-sm';
+                p.style.color = colors[Math.floor(Math.random() * colors.length)];
+                p.style.left = `${x}px`;
+                p.style.top = `${y}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 65 + Math.random() * 135;
+                p.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * dist}px)`);
+                p.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * dist - 20}px)`);
+                p.style.setProperty('--rot', `${Math.round(Math.random() * 320 - 160)}deg`);
+
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 950);
+            }
+        }
+
+        /* =====================================================================
+           UI SYNC HELPERS (SPEED PRESETS, PROGRESS, QA UNLOCK)
+           ===================================================================== */
+        function updateSpeedUI() {
+            const current = SPEED_PRESETS[GameState.speedIndex];
+            const hubBtn = document.getElementById('btn-hub-speed');
+            const lvlBtn = document.getElementById('btn-level-speed');
+
+            if (hubBtn) hubBtn.textContent = `🎙️ Voice: ${current.label} (${current.rate.toFixed(2)}×)`;
+            if (lvlBtn) lvlBtn.textContent = `${current.rate.toFixed(2)}×`;
+
+            document.querySelectorAll('.speed-opt').forEach(btn => {
+                const isSelected = Number(btn.dataset.speed) === current.rate;
+                btn.className = `speed-opt flex-1 py-2 px-2 rounded-xl border-2 text-xs font-bold transition ${
+                    isSelected
+                        ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm'
+                        : 'bg-white text-emerald-900 border-emerald-200 hover:bg-emerald-100'
+                }`;
+            });
+        }
+
+        function cycleSpeed() {
+            GameState.speedIndex = (GameState.speedIndex + 1) % SPEED_PRESETS.length;
+            updateSpeedUI();
+            SoundManager.playClick();
+        }
+
+        function updateHubProgressText() {
+            const el = document.getElementById('hub-progress-text');
+            if (el) el.textContent = `${GameState.completedQuestions.size} / 50 Inquiries`;
+        }
+
+        function updateQAUnlockUI() {
+            const btn = document.getElementById('btn-qa-unlock');
+            if (!btn) return;
+            if (GameState.qaUnlockedAll) {
+                btn.textContent = '🔒 QA Unlocked (All 10)';
+                btn.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-900');
+                btn.classList.add('bg-emerald-600', 'border-emerald-700', 'text-white');
+            } else {
+                btn.textContent = '🔓 QA Unlock All';
+                btn.classList.remove('bg-emerald-600', 'border-emerald-700', 'text-white');
+                btn.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+            }
+        }
+
+        /* =====================================================================
+           HUB RENDERER (10 LEVELS / CORE 50)
+           ===================================================================== */
+        function renderHub() {
+            const container = document.getElementById('map-nodes');
+            container.innerHTML = '';
+            updateHubProgressText();
+
+            const stageColors = {
+                Seed:   'bg-emerald-100 text-emerald-900 border-emerald-200',
+                Sprout: 'bg-teal-100 text-teal-900 border-teal-200',
+                Stem:   'bg-cyan-100 text-cyan-900 border-cyan-200',
+                Bloom:  'bg-amber-100 text-amber-900 border-amber-200'
+            };
+
+            levelsData.forEach(level => {
+                const isLocked = !GameState.qaUnlockedAll && level.id > GameState.unlockedLevel;
+                let solvedInLevel = 0;
+                for (let i = 0; i < level.questions.length; i++) {
+                    if (GameState.completedQuestions.has(`${level.id}-${i}`)) solvedInLevel++;
+                }
+                const isMastered = solvedInLevel === level.questions.length;
+
+                const btn = document.createElement('button');
+                btn.className = `game-btn p-4 sm:p-5 rounded-3xl border-4 border-white text-left flex items-center gap-3.5 sm:gap-4 w-full ${
+                    isLocked
+                        ? 'bg-slate-200/80 level-locked text-slate-500'
+                        : isMastered
+                            ? 'bg-emerald-50/95 hover:bg-emerald-100/90 shadow-md ring-2 ring-emerald-300'
+                            : 'bg-white/95 hover:bg-emerald-50/80 shadow-md'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl shrink-0 ${
+                        isLocked ? 'bg-slate-300/60' : 'bg-emerald-100/80'
+                    }">${isLocked ? '🔒' : level.icon}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${
+                                isLocked ? 'bg-slate-200 text-slate-500 border-slate-300' : stageColors[level.stage]
+                            }">${level.stage}</span>
+                            <span class="text-xs font-semibold ${isLocked ? 'text-slate-400' : 'text-emerald-700'}">
+                                ${isLocked ? 'Locked' : `${solvedInLevel}/5 ${isMastered ? '★' : ''}`}
+                            </span>
+                        </div>
+                        <div class="font-serif-heading text-base sm:text-lg text-slate-800 truncate">${level.title}</div>
+                        <div class="text-xs sm:text-sm font-medium ${isLocked ? 'text-slate-400' : 'text-teal-700'} truncate">${level.subject}</div>
+                    </div>
+                `;
+
+                if (!isLocked) {
+                    btn.addEventListener('click', () => {
+                        SoundManager.playClick();
+                        loadLevel(level, false);
+                    });
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        /* =====================================================================
+           LEVEL & QUESTION LOADER (SHUFFLED OPTIONS + LISTEN BUTTONS)
+           ===================================================================== */
+        function loadLevel(level, isNextQuestion = false) {
+            SpeechEngine.stop();
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.questionSolved = false;
+
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                document.getElementById('screen-hub').classList.replace('slide-in-right', 'slide-out-left');
+                document.getElementById('screen-level').classList.replace('slide-out-right', 'slide-in-right');
+            }
+
+            const qIdx = GameState.currentQuestionIndex;
+            const currentQ = level.questions[qIdx];
+
+            // Top-left Star Progress Bar
+            const progressContainer = document.getElementById('level-progress');
+            progressContainer.innerHTML = '';
+            for (let i = 0; i < level.questions.length; i++) {
+                const star = document.createElement('span');
+                const isDone = i < qIdx || GameState.completedQuestions.has(`${level.id}-${i}`);
+                const isCurrent = i === qIdx;
+                star.textContent = isDone ? '⭐' : '🌿';
+                star.className = `text-xs sm:text-base leading-none ${
+                    isDone || isCurrent ? 'star-filled' : 'star-empty'
+                }`;
+                progressContainer.appendChild(star);
+            }
+
+            // Stage badge & counter
+            document.getElementById('level-stage-badge').textContent = `${level.stage} • ${level.subject}`;
+            document.getElementById('level-inquiry-counter').textContent = `Inquiry ${qIdx + 1} of ${level.questions.length}`;
+
+            // Prompt & Visuals
+            document.getElementById('level-instruction').textContent = currentQ.instruction;
+            document.getElementById('level-visual').innerHTML = `
+                <div class="text-4xl sm:text-5xl leading-none mb-1.5">${currentQ.visualEmoji}</div>
+                <div class="text-[11px] sm:text-xs font-bold uppercase tracking-wide text-teal-800 text-center">${currentQ.visualTag}</div>
+            `;
+
+            const charEl = document.getElementById('level-character');
+            const svgTpl = document.getElementById(level.characterId);
+            charEl.innerHTML = svgTpl ? svgTpl.innerHTML : '';
+            charEl.className = 'animate-float transform scale-95 sm:scale-105 origin-bottom';
+
+            // Reset Germane Feedback Banner
+            const feedbackBanner = document.getElementById('feedback-banner');
+            feedbackBanner.classList.add('hidden');
+            document.getElementById('feedback-continue-wrap').classList.add('hidden');
+
+            // Render Shuffled Tactile Pastel Option Cards with Individual Listen Buttons
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.innerHTML = '';
+
+            const pastelPalettes = [
+                'bg-emerald-50 border-emerald-300 text-emerald-950 hover:bg-emerald-100/80',
+                'bg-teal-50 border-teal-300 text-teal-950 hover:bg-teal-100/80',
+                'bg-amber-50 border-amber-300 text-amber-950 hover:bg-amber-100/80'
+            ];
+            const optionLetters = ['A', 'B', 'C'];
+            const shuffledOptions = shuffleArray(currentQ.options);
+
+            shuffledOptions.forEach((optText, idx) => {
+                const row = document.createElement('div');
+                row.className = `option-card game-btn ${pastelPalettes[idx % pastelPalettes.length]} rounded-2xl border-4 w-full flex items-stretch gap-2 p-2 sm:p-2.5 shadow-sm`;
+                row.dataset.option = optText;
+
+                // Main selectable answer button
+                const answerBtn = document.createElement('button');
+                answerBtn.type = 'button';
+                answerBtn.className = 'option-select-btn flex-1 text-left flex items-center gap-3 px-2 py-2 sm:px-3 sm:py-2.5 rounded-xl focus:outline-none';
+                answerBtn.innerHTML = `
+                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 border-2 border-current/20 flex items-center justify-center font-bold text-sm sm:text-base shrink-0 shadow-sm">${optionLetters[idx]}</span>
+                    <span class="text-sm sm:text-base font-semibold leading-snug break-words">${optText}</span>
+                `;
+                answerBtn.addEventListener('click', () => checkAnswer(optText, level, row));
+
+                // Individual 🔊 Listen Button (reads option without submitting)
+                const listenBtn = document.createElement('button');
+                listenBtn.type = 'button';
+                listenBtn.className = 'option-listen-btn shrink-0 self-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/90 hover:bg-white border-2 border-emerald-200 flex items-center justify-center text-lg sm:text-xl shadow-sm transition active:scale-95';
+                listenBtn.title = `Listen to Option ${optionLetters[idx]}`;
+                listenBtn.setAttribute('aria-label', `Listen to option ${optionLetters[idx]}`);
+                listenBtn.textContent = '🔊';
+                listenBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    SoundManager.playClick();
+                    SpeechEngine.speak(`Option ${optionLetters[idx]}: ${optText}`, row);
+                });
+
+                row.appendChild(answerBtn);
+                row.appendChild(listenBtn);
+                optionsContainer.appendChild(row);
+            });
+
+            // Scroll cleanly to top of inquiry area
+            document.getElementById('level-playarea').scrollTop = 0;
+        }
+
+        /* =====================================================================
+           GERMANE LOAD ANSWER EVALUATOR (FIELD CLUES & SCHEMA TAKEAWAYS)
+           ===================================================================== */
+        function showFeedbackBanner({ type, text, isLastQuestion }) {
+            const banner = document.getElementById('feedback-banner');
+            const icon = document.getElementById('feedback-icon');
+            const label = document.getElementById('feedback-label');
+            const body = document.getElementById('feedback-text');
+            const continueWrap = document.getElementById('feedback-continue-wrap');
+            const continueBtn = document.getElementById('btn-continue-question');
+
+            banner.classList.remove(
+                'hidden', 'feedback-enter',
+                'bg-amber-50', 'border-amber-300', 'text-amber-950',
+                'bg-emerald-50', 'border-emerald-400', 'text-emerald-950'
+            );
+            void banner.offsetWidth; // Reflow to re-trigger subtle animation
+
+            if (type === 'clue') {
+                banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950', 'feedback-enter');
+                icon.textContent = '🧭';
+                label.textContent = 'Diagnostic Field Clue — Try Another Option';
+                label.className = 'text-xs sm:text-sm font-bold uppercase tracking-wider mb-1 text-amber-800';
+                body.textContent = text;
+                continueWrap.classList.add('hidden');
+            } else {
+                banner.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'feedback-enter');
+                icon.textContent = '🌿';
+                label.textContent = 'Schema Takeaway — Principle Unlocked';
+                label.className = 'text-xs sm:text-sm font-bold uppercase tracking-wider mb-1 text-emerald-800';
+                body.textContent = text;
+                continueBtn.textContent = isLastQuestion ? 'Complete Level ✨' : 'Next Inquiry ➡️';
+                continueWrap.classList.remove('hidden');
+            }
+        }
+
+        function checkAnswer(selectedText, level, cardElement) {
+            if (GameState.questionSolved) return;
+
+            const qIdx = GameState.currentQuestionIndex;
+            const currentQ = level.questions[qIdx];
+            const charEl = document.getElementById('level-character');
+
+            if (selectedText === currentQ.correctAnswer) {
+                GameState.questionSolved = true;
+                GameState.completedQuestions.add(`${level.id}-${qIdx}`);
+                SoundManager.playSuccess();
+
+                // Lock option selections while keeping listen buttons accessible
+                document.querySelectorAll('.option-select-btn').forEach(b => b.disabled = true);
+                document.querySelectorAll('.option-card').forEach(card => {
+                    if (card !== cardElement) card.classList.add('opacity-50');
+                });
+
+                cardElement.className = 'option-card game-btn bg-emerald-200 border-emerald-500 text-emerald-950 rounded-2xl border-4 w-full flex items-stretch gap-2 p-2 sm:p-2.5 shadow-lg scale-[1.01] transition-all';
+
+                const rect = cardElement.getBoundingClientRect();
+                burstEcoTechConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                charEl.classList.remove('animate-float', 'error-shake');
+                charEl.classList.add('animate-celebrate');
+
+                // Update top-left star immediately
+                const progressStars = document.getElementById('level-progress').children;
+                if (progressStars[qIdx]) {
+                    progressStars[qIdx].textContent = '⭐';
+                    progressStars[qIdx].className = 'text-xs sm:text-base leading-none star-filled';
+                }
+
+                const isLastQuestion = qIdx >= level.questions.length - 1;
+                showFeedbackBanner({
+                    type: 'takeaway',
+                    text: currentQ.successMsg,
+                    isLastQuestion
+                });
+
+                SpeechEngine.speak(currentQ.successMsg, document.getElementById('feedback-banner'));
+
+                // Smoothly scroll feedback banner into comfortable view on smaller screens
+                setTimeout(() => {
+                    document.getElementById('feedback-banner').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 120);
+            } else {
+                SoundManager.playError();
+
+                // Brief non-punitive visual nudge on wrong card
+                const prevClass = cardElement.className;
+                cardElement.className = 'option-card game-btn bg-rose-100 border-rose-400 text-rose-950 rounded-2xl border-4 w-full flex items-stretch gap-2 p-2 sm:p-2.5 shadow-sm';
+                setTimeout(() => {
+                    if (!GameState.questionSolved) cardElement.className = prevClass;
+                }, 650);
+
+                // Gentle character shake
+                charEl.classList.remove('animate-float', 'error-shake');
+                void charEl.offsetWidth;
+                charEl.classList.add('error-shake');
+                setTimeout(() => {
+                    if (!GameState.questionSolved) {
+                        charEl.classList.remove('error-shake');
+                        charEl.classList.add('animate-float');
+                    }
+                }, 440);
+
+                // Display & speak tailored Diagnostic Field Clue (Germane Load)
+                showFeedbackBanner({
+                    type: 'clue',
+                    text: currentQ.hint,
+                    isLastQuestion: false
+                });
+                SpeechEngine.speak(currentQ.hint, document.getElementById('feedback-banner'));
+            }
+        }
+
+        function advanceAfterQuestion() {
+            const level = GameState.currentLevelObj;
+            if (!level) return;
+            SpeechEngine.stop();
+            SoundManager.playClick();
+
+            if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                GameState.currentQuestionIndex++;
+                loadLevel(level, true);
+            } else {
+                // Unlock next level cleanly
+                if (GameState.unlockedLevel === level.id && level.id < levelsData.length) {
+                    GameState.unlockedLevel++;
+                }
+
+                if (level.id === levelsData.length) {
+                    const finaleModal = document.getElementById('modal-finale');
+                    finaleModal.classList.remove('hidden');
+                    setTimeout(() => document.getElementById('finale-box').classList.remove('scale-95'), 15);
+                    SpeechEngine.speak("Tino pai rawa atu! You completed Kākāpō's Advanced AI Journey and mastered all fifty inquiries as a Junior Kaitiaki.");
+                } else {
+                    document.getElementById('success-title').textContent = `Ka pai! Level ${level.id} Complete!`;
+                    document.getElementById('success-msg').textContent = level.levelSummary;
+                    const successModal = document.getElementById('modal-success');
+                    successModal.classList.remove('hidden');
+                    setTimeout(() => document.getElementById('success-box').classList.remove('scale-95'), 15);
+                    SpeechEngine.speak(`Ka pai! Level ${level.id} complete. ${level.levelSummary}`);
+                }
+            }
+        }
+
+        function returnToHub() {
+            SpeechEngine.stop();
+            GameState.currentScreen = 'hub';
+            document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
+            document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
+            renderHub();
+        }
+
+        /* =====================================================================
+           MODAL HELPERS
+           ===================================================================== */
+        function closeEducatorModal() {
+            const box = document.getElementById('educator-box');
+            box.classList.add('scale-95');
+            setTimeout(() => document.getElementById('modal-educator').classList.add('hidden'), 180);
+        }
+
+        /* =====================================================================
+           SINGLE-PASS INITIALIZATION (ONE LISTENER PER CONTROL)
+           ===================================================================== */
+        window.onload = function () {
+            // Mount flagship Kākāpō SVG on Hub Crest and Finale Modal
+            const kakapoSvg = document.getElementById('svg-kakapo').innerHTML;
+            document.getElementById('hub-kakapo-crest').innerHTML = kakapoSvg.replace('w-28 h-28 sm:w-40 sm:h-40', 'w-20 h-20 sm:w-24 sm:h-24');
+            document.getElementById('finale-kakapo-wrap').innerHTML = kakapoSvg;
+
+            // Initialize speech & UI state
+            SpeechEngine.init();
+            updateSpeedUI();
+            updateQAUnlockUI();
+            renderHub();
+
+            // Navigation & Hub Controls
+            document.getElementById('btn-back').addEventListener('click', () => {
+                SoundManager.playClick();
+                returnToHub();
+            });
+
+            document.getElementById('btn-continue-question').addEventListener('click', advanceAfterQuestion);
+
+            document.getElementById('btn-hub-speed').addEventListener('click', cycleSpeed);
+            document.getElementById('btn-level-speed').addEventListener('click', cycleSpeed);
+
+            document.getElementById('btn-qa-unlock').addEventListener('click', () => {
+                SoundManager.playClick();
+                GameState.qaUnlockedAll = !GameState.qaUnlockedAll;
+                updateQAUnlockUI();
+                renderHub();
+            });
+
+            // Speech Bubble & Top-Right Read-Aloud Controls (single listener each)
+            const readCurrentPrompt = () => {
+                SoundManager.playClick();
+                if (GameState.currentScreen === 'hub') {
+                    SpeechEngine.speak("Kia ora! Welcome to Kākāpō's Advanced AI Journey. " + document.getElementById('hub-instruction').textContent);
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const q = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.speak(q.instruction, document.getElementById('instruction-box'));
+                }
+            };
+
+            document.getElementById('btn-speech').addEventListener('click', readCurrentPrompt);
+            document.getElementById('instruction-box').addEventListener('click', readCurrentPrompt);
+            document.getElementById('instruction-box').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    readCurrentPrompt();
+                }
+            });
+
+            // Music Toggle
+            document.getElementById('btn-music').addEventListener('click', () => SoundManager.toggleMusic());
+
+            // Level Success Modal Actions
+            document.getElementById('btn-next-level').addEventListener('click', () => {
+                SoundManager.playClick();
+                document.getElementById('success-box').classList.add('scale-95');
+                setTimeout(() => {
+                    document.getElementById('modal-success').classList.add('hidden');
+                    const nextId = GameState.currentLevelObj ? GameState.currentLevelObj.id + 1 : 1;
+                    const nextLevel = levelsData.find(l => l.id === nextId);
+                    if (nextLevel) loadLevel(nextLevel, false);
+                    else returnToHub();
+                }, 160);
+            });
+
+            document.getElementById('btn-back-map-modal').addEventListener('click', () => {
+                SoundManager.playClick();
+                document.getElementById('success-box').classList.add('scale-95');
+                setTimeout(() => {
+                    document.getElementById('modal-success').classList.add('hidden');
+                    returnToHub();
+                }, 160);
+            });
+
+            // Finale Modal Actions (Explore Map keeping progress OR Reset for new learner)
+            document.getElementById('btn-restart').addEventListener('click', () => {
+                SoundManager.playClick();
+                document.getElementById('finale-box').classList.add('scale-95');
+                setTimeout(() => {
+                    document.getElementById('modal-finale').classList.add('hidden');
+                    returnToHub();
+                }, 160);
+            });
+
+            document.getElementById('btn-reset-progress').addEventListener('click', () => {
+                SoundManager.playClick();
+                document.getElementById('finale-box').classList.add('scale-95');
+                setTimeout(() => {
+                    document.getElementById('modal-finale').classList.add('hidden');
+                    GameState.unlockedLevel = 1;
+                    GameState.qaUnlockedAll = false;
+                    GameState.completedQuestions.clear();
+                    updateQAUnlockUI();
+                    returnToHub();
+                }, 160);
+            });
+
+            // Educator Notes Modal & Voice Studio Controls
+            document.getElementById('btn-educator').addEventListener('click', () => {
+                SoundManager.playClick();
+                SpeechEngine.loadVoices();
+                document.getElementById('modal-educator').classList.remove('hidden');
+                setTimeout(() => document.getElementById('educator-box').classList.remove('scale-95'), 15);
+            });
+
+            document.getElementById('btn-close-educator').addEventListener('click', () => {
+                SoundManager.playClick();
+                closeEducatorModal();
+            });
+
+            document.getElementById('btn-close-educator-x').addEventListener('click', () => {
+                SoundManager.playClick();
+                closeEducatorModal();
+            });
+
+            document.getElementById('voice-selector').addEventListener('change', (e) => {
+                SpeechEngine.setVoiceByURI(e.target.value);
+            });
+
+            document.querySelectorAll('.speed-opt').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetRate = Number(btn.dataset.speed);
+                    const idx = SPEED_PRESETS.findIndex(p => p.rate === targetRate);
+                    if (idx !== -1) {
+                        GameState.speedIndex = idx;
+                        updateSpeedUI();
+                        SoundManager.playClick();
+                    }
+                });
+            });
+
+            document.getElementById('btn-test-voice').addEventListener('click', () => {
+                SoundManager.playClick();
+                SpeechEngine.speak("Kia ora, Junior Kaitiaki! Welcome to Kākāpō's Advanced AI Journey in Aotearoa, guided by Manaakitanga and Kaitiakitanga.");
+            });
+        };
+    </script>
+</body>
+</html>
